@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expand Early — Quality Outreach for European Markets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0d1b2a;
+      --ink-2: #1e3a5f;
+      --ink-3: #6b7fa3;
+      --paper: #ffffff;
+      --paper-2: #f4f7fc;
+      --accent: #1a3f6f;
+      --gold: #e8611a;
+      --border: rgba(13,27,42,0.1);
+      --radius: 8px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.6; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; background: var(--paper); }
+    .nav-logo { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+    .nav-logo span { color: var(--gold); }
+    .nav-tabs { display: flex; gap: 1.5rem; flex: 1; margin-left: 2rem; }
+    .nav-tab { background: none; border: none; cursor: pointer; color: var(--ink-3); font-family: var(--font-body); font-size: 14px; transition: 0.2s; }
+    .nav-tab:hover, .nav-tab.active { color: var(--accent); }
+    .lang-group { display: flex; gap: 6px; margin-left: auto; }
+    .lang-btn { padding: 6px 10px; border: 1px solid var(--border); background: var(--paper); color: var(--ink-3); border-radius: var(--radius); cursor: pointer; font-size: 12px; font-weight: 500; transition: 0.2s; }
+    .lang-btn:hover { border-color: var(--accent); }
+    .lang-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    main { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+    h1 { font-family: var(--font-display); font-size: 28px; margin-bottom: 0.25rem; }
+    .page-subtitle { font-size: 14px; color: var(--ink-2); margin-bottom: 0.75rem; font-weight: 500; }
+    .page-desc { font-size: 13px; color: var(--ink-3); margin-bottom: 2rem; line-height: 1.6; max-width: 600px; }
+    .form-card { background: var(--paper-2); padding: 2rem; border-radius: var(--radius); margin-bottom: 2rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    input, select, textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); font-family: var(--font-body); margin-bottom: 1rem; }
+    textarea { resize: vertical; min-height: 80px; }
+    .btn { background: var(--accent); color: white; padding: 10px 16px; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 500; transition: 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+    .pill { padding: 8px 12px; border: 1px solid var(--border); background: var(--paper); border-radius: 20px; cursor: pointer; transition: 0.2s; font-size: 13px; }
+    .pill:hover, .pill.active { background: var(--accent); color: white; border-color: var(--accent); }
+  </style>
+  <script>
+    let currentLanguage = localStorage.getItem('expand-early-language') || 'en';
+
+    const translations = {
+      en: {
+        navLeadFinder: '🔍 Lead Finder',
+        navGenerateOutreach: '✉️ Generate Outreach',
+        navDeepPersonalise: '✦ Deep Personalise',
+        navDashboard: '📋 Dashboard',
+        
+        leadFinderTitle: 'Lead Finder',
+        leadFinderSubtitle: 'Find the right fit, not the longest list',
+        leadFinderDesc: 'Not a database tool. We help you identify the company archetypes most likely to buy what you sell. Quality targeting before you spend time on outreach.',
+        lfProduct: "What's your product/service?",
+        lfValue: 'Problem you solve',
+        lfTargetMarkets: 'Target markets',
+        lfJobTitles: 'Target job titles',
+        lfCompanySize: 'Company size',
+        lfIndustry: 'Industry (optional)',
+        lfFindBtn: 'Find company archetypes →',
+        
+        outreachTitle: 'Open Doors in Your Market',
+        outreachSubtitle: 'Validate market fit with localized outreach',
+        outreachDesc: 'Pick one European market. We will help you craft opening conversations in their language. Test different angles, see what resonates, then decide if this market is worth hiring a local sales person for.',
+        orCompany: 'Your company name',
+        orProduct: 'Your product/service',
+        orValue: 'Value proposition',
+        orTargetTitles: 'Target job titles',
+        orTargetMarkets: 'Target markets',
+        orCompanySize: 'Company size',
+        orIndustry: 'Industry',
+        orAngle: 'Outreach angle',
+        orAngleROI: 'ROI/Business Case',
+        orAnglePain: 'Pain/Problem',
+        orAngleCuriosity: 'Curiosity/Discovery',
+        orAngleProof: 'Social Proof',
+        orAngleUrgency: 'Time-Sensitive',
+        orGenerateBtn: 'Generate outreach →',
+        
+        dpTitle: 'Deep Personalise',
+        dpSubtitle: 'Research them, then reach out',
+        dpDesc: 'Paste a prospect URL. We extract insights. You get a personalized angle before you hit send. No generic templates.',
+        dpUrl: 'Prospect website URL',
+        dpCompany: 'Your company name',
+        dpProduct: 'Your product',
+        dpContactTitle: 'Who do you want to reach? (optional)',
+        dpResearchBtn: 'Research & personalise →',
+        
+        transTitle: 'Translate & Rewrite',
+        transSubtitle: 'Translate emails and responses | Rewrite for different tones',
+        transTextLabel: 'Text to translate or rewrite:',
+        transLangLabel: 'Translate to:',
+        transToneLabel: 'Rewrite tone (optional):',
+        transBtn: 'Translate & Rewrite →',
+        transToneNone: 'Keep original',
+        transToneProfessional: 'Professional',
+        transToneFriendly: 'Friendly',
+        transUrgent: 'Urgent',
+        transSalesPitch: 'Sales pitch',
+        
+        dashboardTitle: 'Dashboard',
+        dashboardSubtitle: 'Track quality, not volume',
+        
+        outcomesTitle: 'Track Results',
+        outcomesSubtitle: 'Quality is measured in outcomes',
+        
+        maxCountriesAlert: 'Maximum 2 countries allowed. Please deselect one to select another.',
+      },
+      fr: {
+        navLeadFinder: '🔍 Trouver des leads',
+        navGenerateOutreach: '✉️ Générer une prospection',
+        navDeepPersonalise: '✦ Personnalisation approfondie',
+        navDashboard: '📋 Tableau de bord',
+        
+        leadFinderTitle: 'Trouver des leads',
+        leadFinderSubtitle: 'Trouvez le bon profil, pas la plus longue liste',
+        leadFinderDesc: 'Pas un outil de base de données. Nous vous aidons à identifier les profils d\'entreprises les plus susceptibles d\'acheter ce que vous vendez.',
+        lfProduct: 'Quel est votre produit/service ?',
+        lfValue: 'Problème que vous résolvez',
+        lfTargetMarkets: 'Marchés cibles',
+        lfJobTitles: 'Titres de poste cibles',
+        lfCompanySize: 'Taille de l\'entreprise',
+        lfIndustry: 'Secteur (optionnel)',
+        lfFindBtn: 'Trouver des profils d\'entreprises →',
+        
+        outreachTitle: 'Ouvrir des portes sur votre marché',
+        outreachSubtitle: 'Validez l\'adéquation du marché avec une prospection localisée',
+        outreachDesc: 'Choisissez un marché européen. Nous vous aiderons à créer des conversations d\'ouverture dans leur langue. Testez différents angles, voyez ce qui fonctionne, puis décidez si ce marché vaut la peine d\'embaucher un commercial local.',
+        orCompany: 'Nom de votre entreprise',
+        orProduct: 'Votre produit/service',
+        orValue: 'Proposition de valeur',
+        orTargetTitles: 'Titres de poste cibles',
+        orTargetMarkets: 'Marchés cibles',
+        orCompanySize: 'Taille de l\'entreprise',
+        orIndustry: 'Secteur',
+        orAngle: 'Angle de prospection',
+        orAngleROI: 'ROI/Business Case',
+        orAnglePain: 'Pain/Problem',
+        orAngleCuriosity: 'Curiosity/Discovery',
+        orAngleProof: 'Social Proof',
+        orAngleUrgency: 'Time-Sensitive',
+        orGenerateBtn: 'Générer une prospection →',
+        
+        dpTitle: 'Personnalisation approfondie',
+        dpSubtitle: 'Recherchez-les, puis contactez-les',
+        dpDesc: 'Collez une URL prospect. Nous extrayons des insights. Vous obtenez un angle personnalisé.',
+        dpUrl: 'URL du site Web du prospect',
+        dpCompany: 'Nom de votre entreprise',
+        dpProduct: 'Votre produit',
+        dpContactTitle: 'Titre du contact cible',
+        dpResearchBtn: 'Rechercher et personnaliser →',
+        
+        transTitle: 'Traduire et réécrire',
+        transSubtitle: 'Traduire des e-mails et des réponses | Réécrire avec différents tons',
+        transTextLabel: 'Texte à traduire ou réécrire :',
+        transLangLabel: 'Traduire en :',
+        transToneLabel: 'Ton de réécriture (optionnel) :',
+        transBtn: 'Traduire et réécrire →',
+        transToneNone: 'Garder l\'original',
+        transToneProfessional: 'Professionnel',
+        transToneFriendly: 'Amical',
+        transUrgent: 'Urgent',
+        transSalesPitch: 'Argumentaire commercial',
+        
+        dashboardTitle: 'Tableau de bord',
+        dashboardSubtitle: 'Suivez la qualité, pas la quantité',
+        
+        outcomesTitle: 'Suivi des résultats',
+        outcomesSubtitle: 'La qualité se mesure en résultats',
+        
+        maxCountriesAlert: 'Maximum 2 pays autorisés. Veuillez désélectionner un pays pour en sélectionner un autre.',
+      },
+      de: {
+        navLeadFinder: '🔍 Leads finden',
+        navGenerateOutreach: '✉️ Ansprache generieren',
+        navDeepPersonalise: '✦ Tiefe Personalisierung',
+        navDashboard: '📋 Dashboard',
+        
+        leadFinderTitle: 'Leads finden',
+        leadFinderSubtitle: 'Finden Sie die richtige Lösung, nicht die längste Liste',
+        leadFinderDesc: 'Kein Datenbankwerkzeug. Wir helfen Ihnen, die Unternehmenstypen zu identifizieren, die Ihr Angebot am ehesten kaufen.',
+        lfProduct: 'Was ist Ihr Produkt/Service?',
+        lfValue: 'Problem das Sie lösen',
+        lfTargetMarkets: 'Zielmärkte',
+        lfJobTitles: 'Zielpositions-Titel',
+        lfCompanySize: 'Unternehmensgröße',
+        lfIndustry: 'Branche (optional)',
+        lfFindBtn: 'Unternehmenstypen finden →',
+        
+        outreachTitle: 'Türen in Ihrem Markt öffnen',
+        outreachSubtitle: 'Validieren Sie die Markteignung mit lokalisierter Ansprache',
+        outreachDesc: 'Wählen Sie einen europäischen Markt. Wir helfen Ihnen, Gespräche in ihrer Sprache zu eröffnen. Testen Sie verschiedene Ansätze, sehen Sie, was funktioniert, und entscheiden Sie dann, ob dieser Markt es wert ist, einen lokalen Vertriebsmitarbeiter einzustellen.',
+        orCompany: 'Name Ihres Unternehmens',
+        orProduct: 'Ihr Produkt/Service',
+        orValue: 'Werteproposition',
+        orTargetTitles: 'Zielpositions-Titel',
+        orTargetMarkets: 'Zielmärkte',
+        orCompanySize: 'Unternehmensgröße',
+        orIndustry: 'Branche',
+        orAngle: 'Ansprache-Strategie',
+        orAngleROI: 'ROI/Business Case',
+        orAnglePain: 'Pain/Problem',
+        orAngleCuriosity: 'Curiosity/Discovery',
+        orAngleProof: 'Social Proof',
+        orAngleUrgency: 'Time-Sensitive',
+        orGenerateBtn: 'Ansprache generieren →',
+        
+        dpTitle: 'Tiefe Personalisierung',
+        dpSubtitle: 'Recherchieren Sie, dann kontaktieren Sie',
+        dpDesc: 'Fügen Sie eine Prospect-URL ein. Wir extrahieren Einblicke.',
+        dpUrl: 'Website-URL des Prospects',
+        dpCompany: 'Name Ihres Unternehmens',
+        dpProduct: 'Ihr Produkt',
+        dpContactTitle: 'Zielkontakt-Titel',
+        dpResearchBtn: 'Recherchieren & personalisieren →',
+        
+        transTitle: 'Übersetzen & Umschreiben',
+        transSubtitle: 'Übersetzen Sie E-Mails und Antworten | Schreiben Sie in verschiedenen Tönen um',
+        transTextLabel: 'Text zum Übersetzen oder Umschreiben:',
+        transLangLabel: 'Übersetzen in:',
+        transToneLabel: 'Umschreib-Ton (optional):',
+        transBtn: 'Übersetzen & Umschreiben →',
+        transToneNone: 'Original beibehalten',
+        transToneProfessional: 'Professionell',
+        transToneFriendly: 'Freundlich',
+        transUrgent: 'Dringend',
+        transSalesPitch: 'Verkaufsargument',
+        
+        dashboardTitle: 'Dashboard',
+        dashboardSubtitle: 'Verfolgen Sie Qualität, nicht Quantität',
+        
+        outcomesTitle: 'Ergebnisse nachverfolgen',
+        outcomesSubtitle: 'Qualität wird in Ergebnissen gemessen',
+        
+        maxCountriesAlert: 'Maximal 2 Länder erlaubt. Bitte heben Sie die Auswahl eines Landes auf, um ein anderes auszuwählen.',
+      }
+    };
+
+    function t(key) {
+      return translations[currentLanguage]?.[key] || translations['en']?.[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('expand-early-language', lang);
+      updateUILanguage();
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      const targetBtn = document.querySelector('.nav-tab[onclick*="' + id + '"]');
+      if (targetBtn) targetBtn.classList.add('active');
+      
+      // Auto-fill Generate Outreach if coming from Lead Finder
+      if (id === 'outreach') {
+        setTimeout(() => {
+          autoFillOutreach();
+        }, 100);
+      }
+      
+      // Load Dashboard if viewing Dashboard
+      if (id === 'dashboard') {
+        setTimeout(() => {
+          displayDashboard();
+        }, 100);
+      }
+    }
+
+    function autoFillOutreach() {
+      // Check for new hybrid Lead Finder archetype data
+      const archetypeData = sessionStorage.getItem('lf-archetype');
+      
+      if (archetypeData) {
+        const archetype = JSON.parse(archetypeData);
+        
+        // Pre-fill company size
+        const sizeInput = document.getElementById('or-size');
+        if (sizeInput) {
+          sizeInput.value = archetype.size;
+        }
+        
+        // Pre-fill industry
+        const industryInput = document.getElementById('or-industry');
+        if (industryInput) {
+          industryInput.value = archetype.industry;
+        }
+        
+        // Pre-fill target titles
+        const titlesInput = document.getElementById('or-titles');
+        if (titlesInput) {
+          titlesInput.value = archetype.titles;
+        }
+        
+        // Pre-fill market (single country)
+        const marketPills = document.querySelectorAll('#or-markets .pill');
+        marketPills.forEach(pill => {
+          pill.classList.remove('active');
+          if (pill.textContent.includes(archetype.market)) {
+            pill.classList.add('active');
+          }
+        });
+        
+        // Clear the archetype data so it doesn't persist
+        sessionStorage.removeItem('lf-archetype');
+        return;
+      }
+      
+      // Fall back to old Lead Finder data if present
+      const product = sessionStorage.getItem('lf-product');
+      const value = sessionStorage.getItem('lf-value');
+      const titles = sessionStorage.getItem('lf-titles');
+      const countries = sessionStorage.getItem('lf-countries');
+      const industry = sessionStorage.getItem('lf-industry');
+
+      if (product && titles && countries) {
+        // Auto-fill product/service
+        const productInput = document.getElementById('or-product');
+        if (productInput) {
+          productInput.value = product;
+        }
+        
+        // Auto-fill value proposition
+        const valueInput = document.getElementById('or-value');
+        if (valueInput) {
+          valueInput.value = value;
+        }
+        
+        // Auto-fill job titles
+        const titlesInput = document.getElementById('or-titles');
+        if (titlesInput) {
+          titlesInput.value = titles;
+        }
+        
+        // Auto-fill industry
+        const industryInput = document.getElementById('or-industry');
+        if (industryInput) {
+          industryInput.value = industry;
+        }
+        
+        // Auto-fill target markets (pill selection)
+        const countryArray = countries.split(', ');
+        const pills = document.querySelectorAll('#page-outreach .pill');
+        pills.forEach(pill => {
+          const pillText = pill.textContent.trim();
+          if (countryArray.some(country => pillText.includes(country))) {
+            pill.classList.add('active');
+          }
+        });
+        
+        // Clear session storage after using
+        sessionStorage.removeItem('lf-archetype');
+        sessionStorage.removeItem('lf-titles');
+        sessionStorage.removeItem('lf-countries');
+        sessionStorage.removeItem('lf-stage');
+        sessionStorage.removeItem('lf-product');
+        sessionStorage.removeItem('lf-value');
+        sessionStorage.removeItem('lf-industry');
+      }
+    }
+
+    function updateUILanguage() {
+      document.getElementById('nav-1').textContent = t('navLeadFinder');
+      document.getElementById('nav-2').textContent = t('navGenerateOutreach');
+      document.getElementById('nav-3').textContent = t('navDeepPersonalise');
+      document.getElementById('nav-5').textContent = t('transTitle');
+      document.getElementById('nav-4').textContent = t('navDashboard');
+
+      if (document.getElementById('lf-title')) {
+        document.getElementById('lf-title').textContent = t('leadFinderTitle');
+        document.getElementById('lf-subtitle').textContent = t('leadFinderSubtitle');
+        document.getElementById('lf-desc').textContent = t('leadFinderDesc');
+        // Note: Other lf elements updated dynamically in hybrid design
+      }
+
+      if (document.getElementById('or-title')) {
+        document.getElementById('or-title').textContent = t('outreachTitle');
+        document.getElementById('or-subtitle').textContent = t('outreachSubtitle');
+        document.getElementById('or-desc').textContent = t('outreachDesc');
+        document.getElementById('or-company-label').textContent = t('orCompany');
+        document.getElementById('or-angle-label').textContent = t('orAngle');
+        document.getElementById('or-btn').textContent = t('orGenerateBtn');
+        
+        // Update angle pill texts
+        const anglePills = document.querySelectorAll('#or-angles .pill');
+        const angleIcons = ['💰', '😣', '🎯', '⭐', '⏰'];
+        const angleTexts = [t('orAngleROI'), t('orAnglePain'), t('orAngleCuriosity'), t('orAngleProof'), t('orAngleUrgency')];
+        anglePills.forEach((pill, idx) => {
+          pill.textContent = angleIcons[idx] + ' ' + angleTexts[idx];
+        });
+      }
+
+      if (document.getElementById('dp-title')) {
+        document.getElementById('dp-title').textContent = t('dpTitle');
+        document.getElementById('dp-subtitle').textContent = t('dpSubtitle');
+        document.getElementById('dp-desc').textContent = t('dpDesc');
+        document.getElementById('dp-url-label').textContent = t('dpUrl');
+        document.getElementById('dp-btn').textContent = t('dpResearchBtn');
+        
+        // Update language hint based on current UI language
+        const langNameMap = { en: 'English', fr: 'French', de: 'German' };
+        const currentLangName = langNameMap[currentLanguage] || 'English';
+        const hintEl = document.getElementById('dp-language-hint');
+        if (hintEl) {
+          hintEl.textContent = `You'll get both ${currentLangName} and your chosen language`;
+        }
+      }
+
+      // Update Translate tab
+      if (document.getElementById('trans-title')) {
+        document.getElementById('trans-title').textContent = t('transTitle');
+        document.getElementById('trans-subtitle').textContent = t('transSubtitle');
+        document.getElementById('trans-text-label').textContent = t('transTextLabel');
+        document.getElementById('trans-lang-label').textContent = t('transLangLabel');
+        document.getElementById('trans-tone-label').textContent = t('transToneLabel');
+        document.getElementById('trans-btn').textContent = t('transBtn');
+      }
+
+      document.querySelectorAll('[id^="lang-"]').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('lang-' + currentLanguage).classList.add('active');
+    }
+
+    // Initialize results tracking in localStorage
+    function initResultsTracking() {
+      if (!localStorage.getItem('campaignResults')) {
+        localStorage.setItem('campaignResults', JSON.stringify([]));
+      }
+    }
+
+    // Get all results
+    function getCampaignResults() {
+      initResultsTracking();
+      return JSON.parse(localStorage.getItem('campaignResults') || '[]');
+    }
+
+    // Log a result for a campaign
+    function logCampaignResult(campaignId, result, notes = '') {
+      const results = getCampaignResults();
+      
+      // Check if already logged
+      const existing = results.findIndex(r => r.campaignId === campaignId);
+      
+      if (existing >= 0) {
+        results[existing] = {
+          campaignId,
+          result,
+          notes,
+          timestamp: Date.now(),
+          updatedAt: Date.now()
+        };
+      } else {
+        results.push({
+          campaignId,
+          result,
+          notes,
+          timestamp: Date.now(),
+          updatedAt: Date.now()
+        });
+      }
+      
+      localStorage.setItem('campaignResults', JSON.stringify(results));
+    }
+
+    // Get result for a specific campaign
+    function getCampaignResult(campaignId) {
+      const results = getCampaignResults();
+      return results.find(r => r.campaignId === campaignId);
+    }
+
+    // Get results summary
+    function getResultsSummary(daysAgo = 30) {
+      const results = getCampaignResults();
+      const cutoffDate = Date.now() - (daysAgo * 24 * 60 * 60 * 1000);
+      
+      const recent = results.filter(r => r.timestamp >= cutoffDate);
+      
+      return {
+        total: recent.length,
+        replied: recent.filter(r => r.result === 'replied').length,
+        called: recent.filter(r => r.result === 'called').length,
+        closed: recent.filter(r => r.result === 'closed').length,
+        ignored: recent.filter(r => r.result === 'ignored').length,
+        noReply: recent.filter(r => r.result === 'noreply').length
+      };
+    }
+
+    // Get generation history for dashboard
+    function getDashboardCampaigns(daysAgo = 30) {
+      const history = getGenerationHistory();
+      const cutoffDate = Date.now() - (daysAgo * 24 * 60 * 60 * 1000);
+      const results = getCampaignResults();
+      
+      return history
+        .filter(h => h.timestamp >= cutoffDate)
+        .map(h => {
+          const result = results.find(r => r.campaignId === h.id);
+          return {
+            ...h,
+            result: result ? result.result : null,
+            resultNotes: result ? result.notes : ''
+          };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    // Get angle distribution
+    function getAngleDistribution(daysAgo = 30) {
+      const campaigns = getDashboardCampaigns(daysAgo);
+      const angles = {};
+      
+      campaigns.forEach(c => {
+        angles[c.angle] = (angles[c.angle] || 0) + 1;
+      });
+      
+      return angles;
+    }
+
+    // Get country distribution
+    function getCountryDistribution(daysAgo = 30) {
+      const campaigns = getDashboardCampaigns(daysAgo);
+      const countries = {};
+      
+      campaigns.forEach(c => {
+        c.countries.forEach(country => {
+          countries[country] = (countries[country] || 0) + 1;
+        });
+      });
+      
+      return countries;
+    }
+
+    // Get all generations from history
+    // Initialize generation history in localStorage
+    function initGenerationHistory() {
+      if (!localStorage.getItem('generationHistory')) {
+        localStorage.setItem('generationHistory', JSON.stringify([]));
+      }
+    }
+
+    function getGenerationHistory() {
+      initGenerationHistory();
+      return JSON.parse(localStorage.getItem('generationHistory') || '[]');
+    }
+
+    // Check if we've generated this exact combination before (same company, countries, titles, industry, angle)
+    function findDuplicateGeneration(params) {
+      const history = getGenerationHistory();
+      return history.filter(gen =>
+        gen.company.toLowerCase() === params.company.toLowerCase() &&
+        JSON.stringify(gen.countries.sort()) === JSON.stringify(params.countries.sort()) &&
+        gen.titles.toLowerCase() === params.titles.toLowerCase() &&
+        gen.industry.toLowerCase() === params.industry.toLowerCase() &&
+        gen.angle === params.angle
+      );
+    }
+
+    // Find all previous generations for this target (any angle)
+    function findPreviousGenerationsForTarget(params) {
+      const history = getGenerationHistory();
+      return history.filter(gen =>
+        gen.company.toLowerCase() === params.company.toLowerCase() &&
+        JSON.stringify(gen.countries.sort()) === JSON.stringify(params.countries.sort()) &&
+        gen.titles.toLowerCase() === params.titles.toLowerCase()
+      );
+    }
+
+    // Save a generation to history
+    function saveGenerationToHistory(params) {
+      const history = getGenerationHistory();
+      history.push({
+        id: 'gen-' + Date.now(),
+        timestamp: Date.now(),
+        ...params
+      });
+      localStorage.setItem('generationHistory', JSON.stringify(history));
+    }
+
+    // Build variation instruction for prompt if this is a repeat generation
+    function buildVariationInstruction(params) {
+      const previousGens = findPreviousGenerationsForTarget(params);
+      
+      if (previousGens.length === 0) {
+        return ''; // First generation for this target
+      }
+
+      const generationNumber = previousGens.length + 1;
+      const previousAngles = previousGens.map(g => g.angle).join(', ');
+      
+      return `This is generation #${generationNumber} for this target.
+Previous generations used these angles: ${previousAngles}
+Current angle: ${params.angle}
+
+Ensure this generation is distinctly different:
+- Use completely different opening hooks and conversational tone
+- Vary sentence structure, punctuation, and word choice
+- Reference different market dynamics, use cases, or company types
+- Avoid repeating specific phrases, examples, or case studies from previous versions
+- Make the tone distinctive to the "${params.angle}" angle`;
+    }
+
+    async function generateOutreach() {
+      const company = document.getElementById('or-company').value.trim();
+      const product = document.getElementById('or-product').value.trim();
+      const value = document.getElementById('or-value').value.trim();
+      const titles = document.getElementById('or-titles').value.trim();
+      
+      // Get selected angle
+      const selectedAnglePill = document.querySelector('#or-angles .pill.active');
+      if (!selectedAnglePill) {
+        alert('Please select an outreach angle.');
+        return;
+      }
+      const selectedAngle = selectedAnglePill.textContent.trim();
+      const angleMap = {
+        'ROI/Business Case': 'ROI/Business Case',
+        'Pain/Problem': 'Pain/Problem',
+        'Curiosity/Discovery': 'Curiosity/Discovery',
+        'Social Proof': 'Social Proof/Authority',
+        'Time-Sensitive': 'Time-Sensitive/Urgency'
+      };
+      const angle = Object.entries(angleMap).find(([k, v]) => selectedAngle.includes(k))?.[1] || selectedAngle;
+      
+      // Get selected countries from or-markets pill-group
+      const selectedCountries = Array.from(document.querySelectorAll('#or-markets .pill.active')).map(p => {
+        const text = p.textContent.trim();
+        if (text.includes('Germany')) return 'Germany';
+        if (text.includes('France')) return 'France';
+        if (text.includes('Netherlands')) return 'Netherlands';
+        if (text.includes('UK')) return 'UK';
+        if (text.includes('Belgium')) return 'Belgium';
+        return text.replace(/🇦-🇿/g, '').trim();
+      });
+      
+      const size = document.getElementById('or-size').value;
+      const industry = document.getElementById('or-industry').value.trim();
+      const currentLanguage = localStorage.getItem('expand-early-language') || 'en';
+      const langMap = { en: 'English', fr: 'French', de: 'German' };
+      const uiLanguage = langMap[currentLanguage] || 'English';
+
+      if (!product || selectedCountries.length === 0) {
+        alert('Please fill in product/service, select countries, and choose an outreach angle.');
+        return;
+      }
+
+      // Prepare params for history checking
+      const genParams = {
+        company,
+        product,
+        value,
+        titles,
+        countries: selectedCountries,
+        angle,
+        industry,
+        size
+      };
+
+      // Check for duplicate generation
+      const duplicate = findDuplicateGeneration(genParams);
+      if (duplicate.length > 0) {
+        const lastGen = duplicate[duplicate.length - 1];
+        const daysAgo = Math.floor((Date.now() - lastGen.timestamp) / (1000 * 60 * 60 * 24));
+        
+        const confirmed = confirm(
+          `You generated this exact combination (${lastGen.angle} angle) ${daysAgo} days ago.\n\nContinue anyway? We will vary the content significantly.`
+        );
+        
+        if (!confirmed) return;
+      }
+
+      document.getElementById('or-form').style.display = 'none';
+      document.getElementById('or-loading').style.display = 'block';
+      document.getElementById('or-results').style.display = 'none';
+      document.getElementById('or-error').style.display = 'none';
+
+      const prompt = `You are a B2B sales strategist for European markets.
+
+SELLER: ${company || 'Company'} - ${product}
+COUNTRIES: ${selectedCountries.join(', ')}
+ANGLE: ${angle}
+
+For each country, generate ONLY for the "${angle}" angle:
+
+For Germany, France, and Belgium:
+1. Market insights in English (include language proficiency note)
+2. Email in English (subject + body, ONE line, use | as line separator)
+3. Email in local language [French for France and Belgium / German for Germany] (subject + body, ONE line, use | as line separator)
+4. LinkedIn message in local language (ONE line)
+5. Follow-up email in local language (ONE line, use | as line separator)
+6. 3 objection handlers in local language
+
+For Netherlands and UK:
+1. Market insights in English (include language proficiency note)
+2. Email in English (subject + body, ONE line, use | as line separator)
+3. LinkedIn message in English (ONE line)
+4. Follow-up email in English (ONE line, use | as line separator)
+5. 3 objection handlers in English
+
+CRITICAL: 
+- Every field must be on a SINGLE LINE
+- No actual line breaks or newlines
+- Use | to represent line breaks in email bodies
+- No em dashes
+- No brackets or placeholders
+- Only include actual business text
+
+Respond with valid JSON only.
+
+{
+  "countries": [
+    {
+      "name": "Country",
+      "marketInsights": {"dynamics": "text", "decisionMaker": "text", "languageNorms": "text"},
+      "emailEnglish": {"subject": "text", "body": "text"},
+      "emailLocalLanguage": {"language": "text or null", "subject": "text or null", "body": "text or null"},
+      "linkedin": "text",
+      "followUp": "text",
+      "objectionHandlers": [{"objection": "text", "response": "text"}, {"objection": "text", "response": "text"}, {"objection": "text", "response": "text"}]
+    }
+  ]
+}`;
+
+      try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 4000,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+
+        if (!response.ok) throw new Error('API error: ' + response.status);
+        
+        const data = await response.json();
+        const text = data.content.map(b => b.type === 'text' ? b.text : '').join('');
+        
+        // Remove markdown code blocks
+        let cleaned = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+        
+        // Find JSON boundaries
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace === -1 || lastBrace === -1) {
+          throw new Error('No JSON found in response. Received: ' + text.substring(0, 200));
+        }
+        
+        let jsonStr = cleaned.substring(firstBrace, lastBrace + 1);
+        
+        // Remove actual newlines and carriage returns - replace with space
+        jsonStr = jsonStr.replace(/[\n\r]+/g, ' ');
+        
+        // Remove literal \n sequences
+        jsonStr = jsonStr.replace(/\\n/g, ' ');
+        
+        // Collapse multiple spaces into single space
+        jsonStr = jsonStr.replace(/\s+/g, ' ');
+        
+        // Remove em dashes
+        jsonStr = jsonStr.replace(/—/g, '.');
+        
+        // Remove any escaped quotes that shouldn't be there
+        jsonStr = jsonStr.replace(/\\"/g, '"');
+        
+        // Fix spacing before punctuation marks
+        jsonStr = jsonStr.replace(/\s+([.!?:;,])/g, '$1');
+        
+        // Parse
+        let json;
+        try {
+          json = JSON.parse(jsonStr);
+        } catch (e) {
+          // Log raw snippet for debugging
+          const pos = parseInt(e.message.match(/position (\d+)/)?.[1] || 0);
+          const snippet = jsonStr.substring(Math.max(0, pos - 150), pos + 150);
+          throw new Error('JSON Parse Error at position ' + pos + ': ' + e.message + ' | Context: ...' + snippet + '...');
+        }
+
+        // Save this generation to history
+        saveGenerationToHistory(genParams);
+
+        displayOutreachResults(json);
+      } catch (error) {
+        document.getElementById('or-loading').style.display = 'none';
+        document.getElementById('or-form').style.display = 'block';
+        document.getElementById('or-error').style.display = 'block';
+        document.getElementById('or-error').innerHTML = `<strong>Error:</strong> ${error.message}`;
+      }
+    }
+
+    function displayOutreachResults(data) {
+      if (!data || !data.countries) {
+        document.getElementById('or-loading').style.display = 'none';
+        document.getElementById('or-error').style.display = 'block';
+        document.getElementById('or-error').innerHTML = '<strong>Error:</strong> Invalid response structure';
+        return;
+      }
+      
+      document.getElementById('or-loading').style.display = 'none';
+      document.getElementById('or-results').style.display = 'block';
+
+      let html = `
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; border-left: 4px solid var(--accent);">
+          <h2 style="margin: 0 0 0.5rem 0; color: var(--text); font-size: 16px;">✅ Your Outreach Pack is Ready</h2>
+          <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+            We've created emails, LinkedIn messages, and follow-ups in the local language. Copy them, send to 10 prospects this week, and track replies in the Dashboard. This is how you validate the market.
+          </p>
+        </div>
+      `;
+      
+      html += '<div style="margin-bottom: 2rem;"><button class="btn" style="background: var(--ink-3);" onclick="resetOutreach()">← Start Over</button></div>';
+
+      // Display results for each country
+      data.countries.forEach(country => {
+        const flagMap = { Germany:'🇩🇪', France:'🇫🇷', Netherlands:'🇳🇱', UK:'🇬🇧', Belgium:'🇧🇪', Sweden:'🇸🇪', Spain:'🇪🇸', Italy:'🇮🇹', Poland:'🇵🇱' };
+        const flag = flagMap[country.name] || '🌍';
+
+        html += `<div class="form-card" style="border-left: 4px solid var(--accent); margin-bottom: 2rem;">`;
+        html += `<h2 style="font-size: 18px; margin-bottom: 1.5rem;">${flag} ${country.name}</h2>`;
+
+        // MARKET INSIGHTS
+        if (country.marketInsights) {
+          html += `<details open style="margin-bottom: 2rem;">`;
+          html += `<summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 1rem;">📊 Market Insights</summary>`;
+          html += `<div style="margin-top: 1rem; padding: 1rem; background: rgba(26,63,111,0.05); border-radius: var(--radius);">`;
+          html += `<div style="margin-bottom: 1rem;">`;
+          html += `<strong style="color: var(--ink-2);">Market Dynamics:</strong>`;
+          html += `<p style="font-size: 13px; margin-top: 0.5rem; line-height: 1.6;">${cleanEmDashes(country.marketInsights.dynamics)}</p>`;
+          html += `</div>`;
+          html += `<div style="margin-bottom: 1rem;">`;
+          html += `<strong style="color: var(--ink-2);">Decision-Maker Profile:</strong>`;
+          html += `<p style="font-size: 13px; margin-top: 0.5rem; line-height: 1.6;">${cleanEmDashes(country.marketInsights.decisionMaker)}</p>`;
+          html += `</div>`;
+          html += `<div>`;
+          html += `<strong style="color: var(--ink-2);">Language & Business Norms:</strong>`;
+          html += `<p style="font-size: 13px; margin-top: 0.5rem; line-height: 1.6;">${cleanEmDashes(country.marketInsights.languageNorms)}</p>`;
+          html += `</div>`;
+          html += `</div>`;
+          html += `</details>`;
+        }
+
+        // EMAIL
+        if (country.emailEnglish) {
+          html += `<details open style="margin-bottom: 2rem;">`;
+          html += `<summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 1rem;">✉️ Email Outreach</summary>`;
+          html += `<div style="margin-top: 1rem;">`;
+          
+          // English email
+          html += `<div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper-2);">`;
+          html += `<div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">`;
+          html += `<strong style="color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">📧 English</strong>`;
+          html += `<button class="btn" style="font-size: 11px; padding: 5px 10px;" onclick="copyToClipboard(\`Subject: ${cleanEmDashes(country.emailEnglish.subject).replace(/`/g, '\\`')}\n\n${cleanEmDashes(country.emailEnglish.body).replace(/`/g, '\\`')}\`)">Copy</button>`;
+          html += `</div>`;
+          html += `<div style="margin-bottom: 0.75rem;">`;
+          html += `<strong style="font-size: 13px;">Subject:</strong>`;
+          html += `<p style="font-size: 13px; margin-top: 0.3rem; font-style: italic; color: var(--ink);">${cleanEmDashes(country.emailEnglish.subject)}</p>`;
+          html += `</div>`;
+          html += `<div>`;
+          html += `<strong style="font-size: 13px;">Body:</strong>`;
+          html += `<p style="font-size: 13px; margin-top: 0.3rem; line-height: 1.6; white-space: pre-wrap; color: var(--ink-2);">${cleanEmDashes(country.emailEnglish.body)}</p>`;
+          html += `</div>`;
+          html += `</div>`;
+          
+          // Local language email (if exists - for France and Germany)
+          if (country.emailLocalLanguage && country.emailLocalLanguage.language) {
+            html += `<div style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper-2);">`;
+            html += `<div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">`;
+            html += `<strong style="color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">🌐 ${country.emailLocalLanguage.language}</strong>`;
+            html += `<button class="btn" style="font-size: 11px; padding: 5px 10px;" onclick="copyToClipboard(\`Subject: ${cleanEmDashes(country.emailLocalLanguage.subject).replace(/`/g, '\\`')}\n\n${cleanEmDashes(country.emailLocalLanguage.body).replace(/`/g, '\\`')}\`)">Copy</button>`;
+            html += `</div>`;
+            html += `<div style="margin-bottom: 0.75rem;">`;
+            html += `<strong style="font-size: 13px;">Subject:</strong>`;
+            html += `<p style="font-size: 13px; margin-top: 0.3rem; font-style: italic; color: var(--ink);">${cleanEmDashes(country.emailLocalLanguage.subject)}</p>`;
+            html += `</div>`;
+            html += `<div>`;
+            html += `<strong style="font-size: 13px;">Body:</strong>`;
+            html += `<p style="font-size: 13px; margin-top: 0.3rem; line-height: 1.6; white-space: pre-wrap; color: var(--ink-2);">${cleanEmDashes(country.emailLocalLanguage.body)}</p>`;
+            html += `</div>`;
+            html += `</div>`;
+          }
+          
+          html += `</div>`;
+          html += `</details>`;
+        }
+
+        // LINKEDIN
+        if (country.linkedin) {
+          html += `<details open style="margin-bottom: 2rem;">`;
+          html += `<summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 1rem;">💼 LinkedIn Connection Message</summary>`;
+          html += `<div style="margin-top: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper-2);">`;
+          html += `<p style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--ink-2);">${cleanEmDashes(country.linkedin)}</p>`;
+          html += `<button class="btn" style="font-size: 12px; padding: 6px 12px; margin-top: 0.75rem;" onclick="copyToClipboard(\`${cleanEmDashes(country.linkedin).replace(/`/g, '\\`')}\`)">Copy message</button>`;
+          html += `</div>`;
+          html += `</details>`;
+        }
+
+        // FOLLOW-UP
+        if (country.followUp) {
+          html += `<details open style="margin-bottom: 2rem;">`;
+          html += `<summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 1rem;">📧 Day-5 Follow-Up</summary>`;
+          html += `<div style="margin-top: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper-2);">`;
+          html += `<p style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--ink-2);">${cleanEmDashes(country.followUp)}</p>`;
+          html += `<button class="btn" style="font-size: 12px; padding: 6px 12px; margin-top: 0.75rem;" onclick="copyToClipboard(\`${cleanEmDashes(country.followUp).replace(/`/g, '\\`')}\`)">Copy email</button>`;
+          html += `</div>`;
+          html += `</details>`;
+        }
+
+        // OBJECTION HANDLERS
+        if (country.objectionHandlers) {
+          html += `<details open style="margin-bottom: 2rem;">`;
+          html += `<summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 1rem;">🛡️ Objection Handlers</summary>`;
+          html += `<div style="margin-top: 1rem;">`;
+          country.objectionHandlers.forEach(obj => {
+            html += `<div style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper-2);">`;
+            html += `<strong style="color: var(--ink-2); font-size: 13px;">Objection:</strong>`;
+            html += `<p style="font-size: 13px; margin-top: 0.3rem;">"${cleanEmDashes(obj.objection)}"</p>`;
+            html += `<strong style="color: var(--ink-2); font-size: 13px; margin-top: 0.75rem; display: block;">Response:</strong>`;
+            html += `<p style="font-size: 13px; margin-top: 0.3rem; line-height: 1.6; color: var(--ink-2);">${cleanEmDashes(obj.response)}</p>`;
+            html += `</div>`;
+          });
+          html += `</div>`;
+          html += `</details>`;
+        }
+
+        html += `</div>`;
+      });
+
+      document.getElementById('or-results-container').innerHTML = html;
+    }
+
+    function resetOutreach() {
+      document.getElementById('or-form').style.display = 'block';
+      document.getElementById('or-results').style.display = 'none';
+      document.getElementById('or-error').style.display = 'none';
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+      }).catch(err => {
+        alert('Failed to copy: ' + err);
+      });
+    }
+
+    function toggleCountryPill(event, groupId) {
+      // Find the pill element (could be the div itself)
+      let pill = event.target.closest('.pill');
+      if (!pill) pill = event.target;
+      
+      const pillGroup = document.getElementById(groupId);
+      const activePills = pillGroup.querySelectorAll('.pill.active');
+      const messageId = groupId === 'lf-countries' ? 'lf-countries-message' : 'or-countries-message';
+      const messageTextId = groupId === 'lf-countries' ? 'lf-countries-message-text' : 'or-countries-message-text';
+      const messageEl = document.getElementById(messageId);
+      const messageTextEl = document.getElementById(messageTextId);
+      
+      // If clicking an already active pill, allow deselection
+      if (pill.classList.contains('active')) {
+        pill.classList.remove('active');
+        messageEl.style.display = 'none';
+        return;
+      }
+      
+      // If already have 2 countries selected, prevent adding more
+      if (activePills.length >= 2) {
+        messageTextEl.textContent = t('maxCountriesAlert');
+        messageEl.style.display = 'block';
+        return;
+      }
+      
+      // Otherwise, activate the pill and hide message
+      pill.classList.add('active');
+      messageEl.style.display = 'none';
+    }
+    // Market snapshot data for each country
+    const marketData = {
+      Germany: {
+        flag: '🇩🇪',
+        total: '2,483',
+        coverage: '74%',
+        avgSize: '87',
+        growth: '+12%',
+        titles: { vp: '412', dir: '387', cro: '124', founder: '1,847' }
+      },
+      France: {
+        flag: '🇫🇷',
+        total: '2,156',
+        coverage: '71%',
+        avgSize: '82',
+        growth: '+10%',
+        titles: { vp: '387', dir: '356', cro: '108', founder: '1,632' }
+      },
+      Netherlands: {
+        flag: '🇳🇱',
+        total: '1,234',
+        coverage: '76%',
+        avgSize: '94',
+        growth: '+15%',
+        titles: { vp: '223', dir: '198', cro: '67', founder: '935' }
+      },
+      UK: {
+        flag: '🇬🇧',
+        total: '3,456',
+        coverage: '78%',
+        avgSize: '91',
+        growth: '+8%',
+        titles: { vp: '621', dir: '587', cro: '178', founder: '2,610' }
+      },
+      Belgium: {
+        flag: '🇧🇪',
+        total: '876',
+        coverage: '72%',
+        avgSize: '79',
+        growth: '+11%',
+        titles: { vp: '157', dir: '141', cro: '47', founder: '661' }
+      }
+    };
+
+    let selectedMarket = null;
+
+    function selectMarketAndShowSnapshot(event, market) {
+      // Toggle active state
+      document.querySelectorAll('#lf-market-select .pill').forEach(p => p.classList.remove('active'));
+      event.target.closest('.pill').classList.add('active');
+      
+      selectedMarket = market;
+      const data = marketData[market];
+      
+      // Small delay to ensure DOM is ready
+      setTimeout(() => {
+        try {
+          // Update snapshot with null checks
+          const titleEl = document.getElementById('lf-snapshot-title');
+          const totalEl = document.getElementById('lf-snap-total');
+          const coverageEl = document.getElementById('lf-snap-coverage');
+          const sizeEl = document.getElementById('lf-snap-size');
+          const growthEl = document.getElementById('lf-snap-growth');
+          const vpEl = document.getElementById('lf-title-vp');
+          const dirEl = document.getElementById('lf-title-dir');
+          const croEl = document.getElementById('lf-title-cro');
+          const founderEl = document.getElementById('lf-title-founder');
+          
+          if (titleEl) titleEl.textContent = `${data.flag} ${market} - Quick Market Overview`;
+          if (totalEl) totalEl.textContent = data.total;
+          if (coverageEl) coverageEl.textContent = data.coverage;
+          if (sizeEl) sizeEl.textContent = data.avgSize + ' employees';
+          if (growthEl) growthEl.textContent = data.growth + ' YoY';
+          if (vpEl) vpEl.textContent = '~' + data.titles.vp + ' people';
+          if (dirEl) dirEl.textContent = '~' + data.titles.dir + ' people';
+          if (croEl) croEl.textContent = '~' + data.titles.cro + ' people';
+          if (founderEl) founderEl.textContent = '~' + data.titles.founder + ' people';
+          
+          // Show step 2 with null checks
+          const step1 = document.getElementById('lf-step-1');
+          const step2 = document.getElementById('lf-step-2');
+          const step3 = document.getElementById('lf-step-3');
+          
+          if (step1) step1.style.display = 'none';
+          if (step2) step2.style.display = 'block';
+          if (step3) step3.style.display = 'none';
+        } catch (error) {
+          console.error('Error in selectMarketAndShowSnapshot:', error);
+        }
+      }, 50);
+    }
+
+    function showArchetypeStep() {
+      if (!selectedMarket) return;
+      
+      const data = marketData[selectedMarket];
+      const titleElement = document.getElementById('lf-archetypes-title');
+      if (titleElement) {
+        titleElement.textContent = `${data.flag} ${selectedMarket} - What to Target`;
+      }
+      
+      // Generate archetypes for this market
+      displayHybridArchetypes(selectedMarket);
+      
+      const step1 = document.getElementById('lf-step-1');
+      const step2 = document.getElementById('lf-step-2');
+      const step3 = document.getElementById('lf-step-3');
+      
+      if (step1) step1.style.display = 'none';
+      if (step2) step2.style.display = 'none';
+      if (step3) step3.style.display = 'block';
+    }
+
+    function backToSnapshot() {
+      const step1 = document.getElementById('lf-step-1');
+      const step2 = document.getElementById('lf-step-2');
+      const step3 = document.getElementById('lf-step-3');
+      
+      if (step1) step1.style.display = 'none';
+      if (step2) step2.style.display = 'block';
+      if (step3) step3.style.display = 'none';
+    }
+
+    function displayHybridArchetypes(market) {
+      const container = document.getElementById('lf-archetypes-container');
+      if (!container) return; // Exit early if container doesn't exist
+      
+      // Archetype 1: Growing SaaS
+      const arch1HTML = `
+        <div class="form-card" style="border-left: 4px solid var(--accent); margin-bottom: 2rem;">
+          <h3 style="margin: 0 0 1rem 0; color: var(--text); font-size: 15px; font-weight: 600;">Archetype 1: "The Growing SaaS"</h3>
+          
+          <div style="background: rgba(26,63,111,0.05); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="margin-bottom: 0.75rem;">
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Profile</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                • Size: 50-200 employees<br>
+                • Industry: SaaS/Software<br>
+                • Stage: Series A-B (scaling fast)<br>
+                • Typical Titles: VP Sales (24%), CRO (8%), Sales Director (15%)
+              </p>
+            </div>
+            
+            <div style="margin-bottom: 0.75rem;">
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Their Problem</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                → Scaling sales team is their main cost<br>
+                → European expansion is a pain point<br>
+                → Need proven sales models in new markets
+              </p>
+            </div>
+            
+            <div>
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Why You Fit</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                → You can help them enter new markets without hiring<br>
+                → Proven sales playbooks for this market<br>
+                → Commission-based (low risk for them)
+              </p>
+            </div>
+          </div>
+          
+          <button class="btn" onclick="sendArchetypeToOutreach('Growing SaaS', '50-200', 'SaaS/Software', 'VP Sales, CRO, Sales Director')" style="width: 100%; background: var(--accent); color: white;">Use this archetype →</button>
+        </div>
+      `;
+      
+      // Archetype 2: Enterprise Services
+      const arch2HTML = `
+        <div class="form-card" style="border-left: 4px solid var(--accent);">
+          <h3 style="margin: 0 0 1rem 0; color: var(--text); font-size: 15px; font-weight: 600;">Archetype 2: "The Enterprise Services"</h3>
+          
+          <div style="background: rgba(26,63,111,0.05); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="margin-bottom: 0.75rem;">
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Profile</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                • Size: 200-1000 employees<br>
+                • Industry: Professional Services, Consulting<br>
+                • Structure: Multiple offices, partner-based<br>
+                • Typical Titles: Managing Partner (35%), Director (30%)
+              </p>
+            </div>
+            
+            <div style="margin-bottom: 0.75rem;">
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Their Problem</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                → Need qualified leads from new markets<br>
+                → Partner networks not established in ${market}<br>
+                → Client acquisition is expensive
+              </p>
+            </div>
+            
+            <div>
+              <strong style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Why You Fit</strong>
+              <p style="margin: 0.3rem 0 0 0; font-size: 13px; color: var(--text);">
+                → You provide qualified leads in their verticals<br>
+                → Help establish market presence<br>
+                → Fixed fee + success commission model
+              </p>
+            </div>
+          </div>
+          
+          <button class="btn" onclick="sendArchetypeToOutreach('Enterprise Services', '200-1000', 'Professional Services', 'Managing Partner, Director, Principal')" style="width: 100%; background: var(--accent); color: white;">Use this archetype →</button>
+        </div>
+      `;
+      
+      container.innerHTML = arch1HTML + arch2HTML;
+    }
+
+    function sendArchetypeToOutreach(archetypeName, size, industry, titles) {
+      if (!selectedMarket) return;
+      
+      // Store the selected archetype in session storage
+      sessionStorage.setItem('lf-archetype', JSON.stringify({
+        name: archetypeName,
+        market: selectedMarket,
+        size: size,
+        industry: industry,
+        titles: titles
+      }));
+      
+      // Switch to Generate Outreach tab
+      showPage('outreach');
+    }
+
+    function generateArchetypes() {
+      const product = document.getElementById('lf-product').value.trim();
+      const value = document.getElementById('lf-value').value.trim();
+      const selectedCountries = Array.from(document.querySelectorAll('#lf-countries .pill.active')).map(p => p.dataset.country);
+      const titles = document.getElementById('lf-titles').value.trim();
+      const size = document.getElementById('lf-size').value;
+      const industry = document.getElementById('lf-industry').value.trim();
+
+      if (!product || !value || selectedCountries.length === 0) {
+        alert('Please fill in product, problem, and select at least one country.');
+        return;
+      }
+
+      // Show loading, hide form and results
+      document.getElementById('lf-form').style.display = 'none';
+      document.getElementById('lf-loading').style.display = 'block';
+      document.getElementById('lf-results').style.display = 'none';
+
+      // Simulate API delay
+      setTimeout(() => {
+        const archetypes = createArchetypes(product, value, selectedCountries, titles, size, industry);
+        displayArchetypes(archetypes);
+      }, 2000);
+    }
+
+    // Create 2 archetypes based on inputs (placeholder version)
+    function createArchetypes(product, value, countries, titles, size, industry) {
+      const archetypes = [];
+
+      // Archetype 1: Growth-stage, expanding into new markets
+      const arch1 = {
+        id: 1,
+        name: 'Growth-stage SaaS expanding to new markets',
+        description: size === '1000+' ? 'Enterprise software with 1000+ employees, established in home market, now scaling internationally' : 'Series B-C SaaS company with 50-300 employees, looking to enter new European markets',
+        whyFit: `They're scaling aggressively and facing the exact problem you solve: ${value}. Expanding teams need streamlined processes.`,
+        stage: size === '1000+' ? 'Late Stage' : 'Series B-C',
+        employees: size || '50-300',
+        targetTitles: titles || 'VP Sales, CRO, Sales Director',
+        countries: countries.join(', '),
+        linkedin: `(${countries.map(c => `"${c}"`).join(' OR ')}) AND (Series B OR Series C OR scaling OR growth) AND (Sales OR Revenue)`,
+        hunterPlaybook: `Search for recently funded companies in ${countries[0]} that raised Series A/B. Use Hunter.io to find sales@, contact@, or hello@ emails. Filter by company size ${size || '50-300 employees'}.`,
+        companies: [
+          { name: 'Placeholder SaaS A', desc: `Series B ${industry || 'software'} platform, €5-15M ARR, 80-150 employees`, country: countries[0] },
+          { name: 'Placeholder SaaS B', desc: `Series C automation tool, €15-50M ARR, 150-250 employees`, country: countries.length > 1 ? countries[1] : countries[0] },
+          { name: 'Placeholder SaaS C', desc: `Series B-C enterprise software, $10-30M ARR, growing sales team`, country: countries[countries.length - 1] }
+        ]
+      };
+
+      // Archetype 2: Well-funded, solving specific pain point
+      const arch2 = {
+        id: 2,
+        name: 'Well-funded companies with sales challenges',
+        description: 'Recently funded startups or scale-ups facing the exact problem you solve, actively hiring sales teams',
+        whyFit: `Fresh funding means fresh budgets and willingness to try new solutions. They need to solve: ${value}.`,
+        stage: 'Series A-B',
+        employees: size || '30-200',
+        targetTitles: titles || 'Head of Sales, Sales Manager, Revenue Lead',
+        countries: countries.join(', '),
+        linkedin: `(${countries.map(c => `"${c}"`).join(' OR ')}) AND (recently funded OR Series A OR seed) AND (sales OR hiring OR scaling)`,
+        hunterPlaybook: `Focus on Crunchbase's "recently funded" filter. Set funding date to last 6-12 months in ${countries[0]}. Use Hunter to pull verified emails. Look for job postings mentioning sales roles.`,
+        companies: [
+          { name: 'Placeholder Scale-up A', desc: `Series A fintech, €2-5M ARR, 40-80 employees, just closed round`, country: countries[0] },
+          { name: 'Placeholder Scale-up B', desc: `Seed-Series A marketplace, pre-revenue to $1M, 20-50 employees`, country: countries.length > 1 ? countries[1] : countries[0] },
+          { name: 'Placeholder Scale-up C', desc: `Series A B2B platform, €3-8M ARR, aggressive expansion planned`, country: countries[countries.length - 1] }
+        ]
+      };
+
+      archetypes.push(arch1, arch2);
+      return archetypes;
+    }
+
+    // Display archetypes with company examples
+    function displayArchetypes(archetypes) {
+      const loadingEl = document.getElementById('lf-loading');
+      const resultsEl = document.getElementById('lf-results');
+      
+      if (loadingEl) loadingEl.style.display = 'none';
+      if (resultsEl) resultsEl.style.display = 'block';
+
+      let html = '';
+      archetypes.forEach((arch, idx) => {
+        html += `
+          <div class="form-card" style="border-left: 4px solid var(--accent); margin-bottom: 2rem;">
+            <h3 style="font-size:16px; margin-bottom:0.5rem;">${arch.name}</h3>
+            <p style="font-size:13px; color:var(--ink-3); margin-bottom:1rem;">${arch.description}</p>
+            
+            <div style="background:rgba(26,63,111,0.05); padding:1rem; border-radius:var(--radius); margin-bottom:1rem;">
+              <strong style="font-size:12px; color:var(--ink-2);">Why they're a fit:</strong>
+              <p style="font-size:13px; margin-top:0.3rem;">${arch.whyFit}</p>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; font-size:13px;">
+              <div><strong>Stage:</strong> ${arch.stage}</div>
+              <div><strong>Company size:</strong> ${arch.employees}</div>
+              <div><strong>Target titles:</strong> ${arch.targetTitles}</div>
+              <div><strong>Markets:</strong> ${arch.countries}</div>
+            </div>
+
+            <details style="margin-bottom:1rem; font-size:13px;">
+              <summary style="cursor:pointer; font-weight:500; color:var(--accent);">📋 LinkedIn boolean search</summary>
+              <code style="display:block; background:var(--paper-2); padding:0.75rem; margin-top:0.5rem; border-radius:4px; font-size:12px; overflow-x:auto;">${arch.linkedin}</code>
+            </details>
+
+            <details style="margin-bottom:1rem; font-size:13px;">
+              <summary style="cursor:pointer; font-weight:500; color:var(--accent);">🔍 Hunter.io playbook</summary>
+              <p style="margin-top:0.5rem;">${arch.hunterPlaybook}</p>
+            </details>
+
+            <div style="border-top:1px solid var(--border); padding-top:1rem; margin-bottom:1rem;">
+              <strong style="font-size:12px; text-transform:uppercase; color:var(--ink-2);">Company examples matching this profile:</strong>
+              ${arch.companies.map(co => `
+                <div style="margin-top:0.75rem; padding:0.75rem; background:var(--paper-2); border-radius:4px; font-size:13px;">
+                  <strong>${co.name}</strong> <span style="color:var(--ink-3);">• ${co.country}</span>
+                  <p style="font-size:12px; color:var(--ink-3); margin-top:0.25rem;">${co.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <button class="btn" style="width:100%;" onclick="useArchetypeForOutreach('${arch.name}', '${arch.targetTitles}', '${arch.countries}', '${arch.stage}')">Use this profile for outreach →</button>
+          </div>
+        `;
+      });
+
+      const container = document.getElementById('lf-archetypes-container');
+      if (container) {
+        container.innerHTML = html;
+        // Add button to go back
+        html += `<button class="btn" style="background:var(--ink-3); width:100%;" onclick="resetLeadFinder()">← Start new search</button>`;
+        container.innerHTML = html;
+      }
+    }
+
+    function resetLeadFinder() {
+      document.getElementById('lf-form').style.display = 'block';
+      document.getElementById('lf-results').style.display = 'none';
+      document.getElementById('lf-product').value = '';
+      document.getElementById('lf-value').value = '';
+      document.getElementById('lf-titles').value = '';
+      document.getElementById('lf-industry').value = '';
+      document.getElementById('lf-size').value = '';
+      document.querySelectorAll('#lf-countries .pill').forEach(p => p.classList.remove('active'));
+    }
+
+    function useArchetypeForOutreach(archetypeName, titles, countries, stage) {
+      // Get user's company and product info from Lead Finder form
+      const product = document.getElementById('lf-product').value.trim();
+      const value = document.getElementById('lf-value').value.trim();
+      const industry = document.getElementById('lf-industry').value.trim();
+      
+      // Save to session storage for Generate Outreach to use
+      sessionStorage.setItem('lf-archetype', archetypeName);
+      sessionStorage.setItem('lf-titles', titles);
+      sessionStorage.setItem('lf-countries', countries);
+      sessionStorage.setItem('lf-stage', stage);
+      sessionStorage.setItem('lf-product', product);
+      sessionStorage.setItem('lf-value', value);
+      sessionStorage.setItem('lf-industry', industry);
+      
+      // Switch to Generate Outreach tab
+      showPage('outreach');
+    }
+
+    async function researchAndPersonalise() {
+      const urlEl = document.getElementById('dp-url');
+      const companyEl = document.getElementById('dp-company');
+      const productEl = document.getElementById('dp-product');
+      const titleEl = document.getElementById('dp-title');
+      const languageEl = document.getElementById('dp-language');
+      
+      if (!urlEl || !companyEl || !productEl) {
+        alert('Missing form elements. Please refresh the page.');
+        return;
+      }
+      
+      const url = urlEl.value.trim();
+      const company = companyEl.value.trim();
+      const product = productEl.value.trim();
+      const title = titleEl ? titleEl.value.trim() : '';
+      const selectedLanguage = languageEl ? languageEl.value : 'English';
+
+      const missing = [];
+      if (!url) missing.push('Prospect URL');
+      if (!company) missing.push('Your company name');
+      if (!product) missing.push('Your product');
+
+      if (missing.length > 0) {
+        alert('Please fill in: ' + missing.join(', '));
+        return;
+      }
+
+      // Show loading state
+      document.getElementById('dp-form').style.display = 'none';
+      document.getElementById('dp-loading').style.display = 'block';
+      document.getElementById('dp-results').style.display = 'none';
+      document.getElementById('dp-error').style.display = 'none';
+
+      try {
+        const targetRole = title || 'Decision maker';
+        
+        const prompt = `Outreach for: ${company} (${product}) → ${targetRole} at ${url}
+
+Generate in English AND ${selectedLanguage}. Return EXACTLY these lines (all required):
+
+SIZE: [1-2 words]
+INDUSTRY: [1-2 words]
+INSIGHT1: [short insight]
+INSIGHT2: [short insight]
+ANGLE: [1 sentence]
+HOOK: [1 sentence opening]
+SUBJECT_EN: [subject]
+BODY_EN: [body with | for line breaks]
+SUBJECT_${selectedLanguage.toUpperCase()}: [subject]
+BODY_${selectedLanguage.toUpperCase()}: [body with | for line breaks]
+LINKEDIN_EN: [1-2 sentence message]
+LINKEDIN_${selectedLanguage.toUpperCase()}: [1-2 sentence message]
+WARNING: NONE
+
+IMPORTANT: Generate ALL 13 lines. Be very concise.`;
+
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('API error: ' + response.status);
+        }
+        
+        const data = await response.json();
+        
+        if (!data.content || !data.content[0]) {
+          throw new Error('No response from Claude');
+        }
+
+        const text = data.content[0].text || '';
+        
+        if (!text) {
+          throw new Error('Claude returned empty response');
+        }
+
+        // Parse the delimited text format
+        const lines = text.split('\n').filter(l => l.trim());
+        const parsed = {};
+        
+        lines.forEach(line => {
+          const match = line.match(/^([A-Z_0-9]+):\s*(.*)$/);
+          if (match) {
+            const key = match[1].toLowerCase();
+            const value = match[2].trim();
+            parsed[key] = value;
+          }
+        });
+
+        
+        
+        
+        
+
+        // Convert to the expected structure
+        const langLower = selectedLanguage.toLowerCase();
+        const langUpper = selectedLanguage.toUpperCase();
+        
+        const result = {
+          companyProfile: {
+            size: parsed.size || 'Unknown',
+            industry: parsed.industry || 'Unknown',
+            insights: [parsed.insight1 || '', parsed.insight2 || ''].filter(i => i)
+          },
+          approach: {
+            angle: parsed.angle || '',
+            keyHook: parsed.hook || ''
+          },
+          emails: {
+            english: {
+              subject: parsed.subject_en || '',
+              body: parsed.body_en || ''
+            },
+            local: {
+              language: selectedLanguage,
+              subject: parsed[`subject_${langUpper}`.toLowerCase()] || parsed[`subject_${langLower}`] || '',
+              body: parsed[`body_${langUpper}`.toLowerCase()] || parsed[`body_${langLower}`] || ''
+            }
+          },
+          linkedin: {
+            english: parsed.linkedin_en || '',
+            local: parsed[`linkedin_${langUpper}`.toLowerCase()] || parsed[`linkedin_${langLower}`] || ''
+          },
+          warnings: parsed.warning && parsed.warning !== 'NONE' ? [parsed.warning] : []
+        };
+        
+        
+
+        document.getElementById('dp-form').style.display = 'none';
+        document.getElementById('dp-loading').style.display = 'none';
+        displayDeepPersonaliseResults(result);
+
+      } catch (error) {
+        document.getElementById('dp-form').style.display = 'block';
+        document.getElementById('dp-loading').style.display = 'none';
+        document.getElementById('dp-error').style.display = 'block';
+        document.getElementById('dp-error').innerHTML = `<strong>Error:</strong> ${error.message}. Please check your inputs and try again.`;
+      }
+    }
+
+    function cleanEmDashes(text) {
+      if (!text) return text;
+      let result = String(text);
+      // Replace pipes (|) with actual newlines for line breaks
+      result = result.replace(/\|/g, '\n');
+      // Replace em dashes with period and space, then capitalize next letter
+      result = result.replace(/—\s*/g, '. ');
+      // Capitalize first letter after period
+      result = result.replace(/\.\s+([a-z])/g, (match, letter) => '. ' + letter.toUpperCase());
+      // Remove any remaining em dashes (just in case) by replacing with space
+      result = result.replace(/—/g, ' ');
+      return result;
+    }
+
+    function displayDeepPersonaliseResults(data) {
+      
+      
+      
+      
+      
+      const container = document.getElementById('dp-results-container');
+
+      let html = `
+        <div style="margin-bottom: 2rem;">
+          <h2 style="font-size: 18px; margin-bottom: 1.5rem; color: var(--text);">✨ Prospect Research Complete</h2>
+      `;
+
+      // Company Profile
+      if (data.companyProfile) {
+        html += `
+          <details open style="margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 0.5rem;">📊 Company Profile</summary>
+            <div style="margin-top: 1rem;">
+              <p><strong>Size:</strong> ${cleanEmDashes(data.companyProfile.size) || 'Unknown'}</p>
+              <p><strong>Industry:</strong> ${cleanEmDashes(data.companyProfile.industry) || 'Unknown'}</p>
+              <p><strong>Stage:</strong> ${cleanEmDashes(data.companyProfile.stage) || 'Unknown'}</p>
+              <p><strong>Key Insights:</strong></p>
+              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                ${(data.companyProfile.keyInsights || []).map(insight => `<li>${cleanEmDashes(insight)}</li>`).join('')}
+              </ul>
+            </div>
+          </details>
+        `;
+      }
+
+      // Approach
+      if (data.approach) {
+        html += `
+          <details open style="margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 0.5rem;">💡 Recommended Approach</summary>
+            <div style="margin-top: 1rem;">
+              <p><strong>Angle:</strong> ${cleanEmDashes(data.approach.angle) || 'TBD'}</p>
+              <p><strong>Key Hook:</strong></p>
+              <p style="font-style: italic; background: var(--bg-secondary); padding: 0.75rem; border-left: 3px solid var(--accent); border-radius: 4px; margin-top: 0.5rem;">
+                "${cleanEmDashes(data.approach.keyHook) || 'Opening line'}"
+              </p>
+            </div>
+          </details>
+        `;
+      }
+
+      // Emails
+      if (data.emails) {
+        html += `
+          <details open style="margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 0.5rem;">✉️ Personalized Email</summary>
+            <div style="margin-top: 1rem;">
+        `;
+        
+        // English email
+        if (data.emails.english) {
+          const subject = cleanEmDashes(data.emails.english.subject) || 'Subject line';
+          const body = cleanEmDashes(data.emails.english.body) || 'Email body';
+          
+          html += `
+            <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">
+              <strong style="color: var(--accent); font-size: 13px; text-transform: uppercase;">📧 English</strong>
+              <p style="margin-top: 0.75rem; font-weight: 500;">Subject:</p>
+              <p style="background: var(--bg); padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0; word-break: break-word;">
+                ${subject}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`Subject: ${subject}\`)">Copy subject</button>
+              
+              <p style="margin-top: 1rem; font-weight: 500;">Email Body:</p>
+              <p style="white-space: pre-wrap; background: var(--bg); padding: 0.75rem; border-radius: 6px; font-size: 13px; margin: 0.5rem 0; word-break: break-word; line-height: 1.6;">
+${body}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`${body}\`)">Copy email</button>
+            </div>
+          `;
+        }
+        
+        // Local language email
+        if (data.emails.local && data.emails.local.subject) {
+          const language = data.emails.local.language || 'Local Language';
+          const subject = cleanEmDashes(data.emails.local.subject) || 'Subject line';
+          const body = cleanEmDashes(data.emails.local.body) || 'Email body';
+          
+          html += `
+            <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">
+              <strong style="color: var(--accent); font-size: 13px; text-transform: uppercase;">🌐 ${language}</strong>
+              <p style="margin-top: 0.75rem; font-weight: 500;">Subject:</p>
+              <p style="background: var(--bg); padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0; word-break: break-word;">
+                ${subject}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`Subject: ${subject}\`)">Copy subject</button>
+              
+              <p style="margin-top: 1rem; font-weight: 500;">Email Body:</p>
+              <p style="white-space: pre-wrap; background: var(--bg); padding: 0.75rem; border-radius: 6px; font-size: 13px; margin: 0.5rem 0; word-break: break-word; line-height: 1.6;">
+${body}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`${body}\`)">Copy email</button>
+            </div>
+          `;
+        }
+        
+        html += `
+            </div>
+          </details>
+        `;
+      }
+
+      // LinkedIn Messages
+      if (data.linkedin) {
+        html += `
+          <details open style="margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: var(--accent); margin-bottom: 0.5rem;">💼 LinkedIn Message</summary>
+            <div style="margin-top: 1rem;">
+        `;
+        
+        // English LinkedIn message
+        if (data.linkedin.english) {
+          const message = cleanEmDashes(data.linkedin.english);
+          html += `
+            <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">
+              <strong style="color: var(--accent); font-size: 13px; text-transform: uppercase;">📧 English</strong>
+              <p style="white-space: pre-wrap; background: var(--bg); padding: 0.75rem; border-radius: 6px; font-size: 13px; margin: 0.75rem 0; word-break: break-word; line-height: 1.6;">
+${message}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`${message}\`)">Copy message</button>
+            </div>
+          `;
+        }
+        
+        // Local language LinkedIn message
+        if (data.linkedin.local) {
+          const message = cleanEmDashes(data.linkedin.local);
+          html += `
+            <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">
+              <strong style="color: var(--accent); font-size: 13px; text-transform: uppercase;">🌐 Local Language</strong>
+              <p style="white-space: pre-wrap; background: var(--bg); padding: 0.75rem; border-radius: 6px; font-size: 13px; margin: 0.75rem 0; word-break: break-word; line-height: 1.6;">
+${message}
+              </p>
+              <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(\`${message}\`)">Copy message</button>
+            </div>
+          `;
+        }
+        
+        html += `
+            </div>
+          </details>
+        `;
+      }
+
+      // Warnings (if any)
+      if (data.warnings && data.warnings.length > 0) {
+        html += `
+          <details open style="margin-bottom: 1.5rem; border: 1px solid #ffa500; border-radius: 8px; padding: 1rem; background: rgba(255, 165, 0, 0.05);">
+            <summary style="cursor: pointer; font-weight: 600; font-size: 15px; color: #ff8c00; margin-bottom: 0.5rem;">⚠️ Important Notes</summary>
+            <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+              ${data.warnings.map(w => `<li>${cleanEmDashes(w)}</li>`).join('')}
+            </ul>
+          </details>
+        `;
+      }
+
+      html += `
+        <button class="btn" onclick="resetDeepPersonalise()" style="margin-top: 1.5rem;">← Start Over</button>
+      </div>
+      `;
+
+      container.innerHTML = html;
+      document.getElementById('dp-results').style.display = 'block';
+      document.getElementById('dp-loading').style.display = 'none';
+    }
+
+    function displayDashboard() {
+      const timeframe = document.getElementById('dashboard-timeframe')?.value || '30';
+      const daysAgo = parseInt(timeframe);
+      
+      const allCampaigns = getDashboardCampaigns(daysAgo);
+      const allResults = getCampaignResults();
+      
+      // Group by country to show market-level metrics
+      const marketData = {};
+      const countryNames = ['Germany', 'France', 'Netherlands', 'Belgium', 'UK', 'Sweden', 'Spain', 'Italy', 'Poland'];
+      const countryFlags = { 
+        'Germany':'🇩🇪', 'France':'🇫🇷', 'Netherlands':'🇳🇱', 'UK':'🇬🇧', 'Belgium':'🇧🇪',
+        'Sweden':'🇸🇪', 'Spain':'🇪🇸', 'Italy':'🇮🇹', 'Poland':'🇵🇱'
+      };
+      
+      // Initialize market data
+      countryNames.forEach(country => {
+        marketData[country] = {
+          campaignsCount: 0,
+          uniqueCompanies: new Set(),
+          replied: 0,
+          called: 0,
+          closed: 0,
+          totalRevenue: 0
+        };
+      });
+      
+      // Populate market data
+      allCampaigns.forEach(campaign => {
+        campaign.countries.forEach(country => {
+          if (marketData[country]) {
+            marketData[country].campaignsCount++;
+            marketData[country].uniqueCompanies.add(campaign.company);
+          }
+        });
+      });
+      
+      // Add results to market data
+      allResults.forEach(result => {
+        const campaignId = result.campaignId;
+        const campaign = allCampaigns.find(c => c.id === campaignId);
+        if (campaign) {
+          campaign.countries.forEach(country => {
+            if (marketData[country]) {
+              if (result.result === 'replied') marketData[country].replied++;
+              if (result.result === 'called') marketData[country].called++;
+              if (result.result === 'closed') {
+                marketData[country].closed++;
+                marketData[country].totalRevenue += 5000; // Assumed ARR per deal
+              }
+            }
+          });
+        }
+      });
+      
+      // Calculate readiness scores
+      const marketScores = Object.entries(marketData).map(([country, data]) => {
+        const uniqueCompaniesCount = data.uniqueCompanies.size;
+        const replyRate = data.campaignsCount > 0 ? (data.replied / data.campaignsCount * 100).toFixed(0) : 0;
+        const closeRate = data.replied > 0 ? (data.closed / data.replied * 100).toFixed(0) : 0;
+        
+        // Readiness score: 0-100, based on closed deals (need 5) and revenue (need €20K)
+        let readinessScore = 0;
+        readinessScore += Math.min(data.closed * 20, 50); // Max 50 points for 5 deals
+        readinessScore += Math.min((data.totalRevenue / 20000) * 50, 50); // Max 50 points for €20K
+        
+        return {
+          country,
+          flag: countryFlags[country] || '🌍',
+          campaigns: data.campaignsCount,
+          uniqueCompanies: uniqueCompaniesCount,
+          replied: data.replied,
+          replyRate: replyRate,
+          called: data.called,
+          closed: data.closed,
+          closeRate: closeRate,
+          revenue: data.totalRevenue,
+          readinessScore: Math.min(readinessScore, 100),
+          readyToHire: data.closed >= 5 && data.totalRevenue >= 20000
+        };
+      });
+      
+      // Sort by readiness score (descending)
+      marketScores.sort((a, b) => b.readinessScore - a.readinessScore);
+      
+      let html = `
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 2rem; border-left: 4px solid var(--accent);">
+          <p style="margin: 0; font-size: 14px; color: var(--text); line-height: 1.6;">
+            <strong style="color: var(--accent);">📍 Market Entry Dashboard</strong> Track your progress toward hiring sales teams in each European market. Get to 5 customers + €20K ARR, then hire local.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <label>Time period:</label>
+            <select id="dashboard-timeframe" onchange="displayDashboard()" style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="999999">All-time</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 style="margin: 2rem 0 1rem 0; color: var(--text); font-size: 18px;">Your Markets (Ranked by Readiness)</h2>
+      `;
+      
+      // Market cards ranked by readiness
+      marketScores.forEach(market => {
+        if (market.campaigns === 0) return; // Skip markets with no activity
+        
+        const progressColor = market.readinessScore >= 80 ? '#4CAF50' : market.readinessScore >= 50 ? '#FF9800' : '#2196F3';
+        const stageLabel = market.readinessScore >= 80 ? 'READY TO HIRE' : market.readinessScore >= 50 ? 'ADVANCED VALIDATION' : 'EARLY VALIDATION';
+        
+        html += `
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid ${progressColor};">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+              <div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 18px; color: var(--text);">${market.flag} ${market.country}</h3>
+                <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">${stageLabel}</p>
+              </div>
+              <div style="text-align: right;">
+                <p style="margin: 0; font-size: 28px; font-weight: 700; color: ${progressColor};">${market.readinessScore}%</p>
+                <p style="margin: 0.25rem 0 0 0; font-size: 12px; color: var(--text-secondary);">Ready to Hire</p>
+              </div>
+            </div>
+
+            <div style="background: var(--bg); border-radius: 6px; height: 8px; margin-bottom: 1rem; overflow: hidden;">
+              <div style="background: ${progressColor}; height: 100%; width: ${market.readinessScore}%; transition: width 0.3s ease;"></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Conversations</p>
+                <p style="margin: 0.5rem 0 0 0; font-size: 18px; font-weight: 600; color: var(--text);">${market.campaigns}</p>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Reply Rate</p>
+                <p style="margin: 0.5rem 0 0 0; font-size: 18px; font-weight: 600; color: #2196F3;">${market.replyRate}%</p>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Deals Closed</p>
+                <p style="margin: 0.5rem 0 0 0; font-size: 18px; font-weight: 600; color: #FF9800;">${market.closed}</p>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Revenue</p>
+                <p style="margin: 0.5rem 0 0 0; font-size: 18px; font-weight: 600; color: #4CAF50;">€${(market.revenue / 1000).toFixed(0)}K</p>
+              </div>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.05); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; font-size: 13px; color: var(--text); line-height: 1.6;">
+              <strong style="color: ${progressColor};">Checklist for hiring:</strong>
+              <div style="margin-top: 0.5rem;">
+                <div style="margin-bottom: 0.5rem;">
+                  <span style="color: ${market.closed >= 5 ? '#4CAF50' : '#999'};">✓</span>
+                  <strong>${market.closed}/5 customers</strong> ${market.closed >= 5 ? '✅' : ''}
+                </div>
+                <div>
+                  <span style="color: ${market.revenue >= 20000 ? '#4CAF50' : '#999'};">✓</span>
+                  <strong>€${(market.revenue / 1000).toFixed(0)}K/€20K ARR</strong> ${market.revenue >= 20000 ? '✅' : ''}
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem;">
+              <button class="btn" onclick="showPage('outreach')" style="flex: 1; background: var(--accent); color: white; font-size: 13px;">
+                📧 Generate More Outreach
+              </button>
+              <button class="btn" onclick="showPage('personalise')" style="flex: 1; background: #2196F3; color: white; font-size: 13px;">
+                🎯 Deep Personalise
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      // Overall portfolio stats
+      const totalCampaigns = allCampaigns.length;
+      const totalRevenue = marketScores.reduce((sum, m) => sum + m.revenue, 0);
+      const totalClosed = marketScores.reduce((sum, m) => sum + m.closed, 0);
+      const readyMarkets = marketScores.filter(m => m.readyToHire).length;
+      
+      html += `
+        <h2 style="margin: 2rem 0 1rem 0; color: var(--text); font-size: 18px;">Your European Expansion Portfolio</h2>
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem;">
+            <div>
+              <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Total Revenue</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 28px; font-weight: 700; color: #4CAF50;">€${(totalRevenue / 1000).toFixed(0)}K</p>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Deals Closed</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 28px; font-weight: 700; color: #FF9800;">${totalClosed}</p>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Markets Ready to Hire</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 28px; font-weight: 700; color: #4CAF50;">${readyMarkets}</p>
+            </div>
+            <div>
+              <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Total Conversations</p>
+              <p style="margin: 0.5rem 0 0 0; font-size: 28px; font-weight: 700; color: var(--accent);">${totalCampaigns}</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+          <button class="btn" onclick="openHandoffModal()" style="background: var(--accent); color: white; flex: 1; min-width: 200px;">
+            🤝 Accelerate with Expand Early
+          </button>
+          <button class="btn" onclick="exportDashboardToCSV()" style="flex: 1; min-width: 200px;">
+            📥 Export All Data (CSV)
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('dashboard-container').innerHTML = html;
+    }
+
+    function openResultModal(campaignId, companyName) {
+      const existingResult = getCampaignResult(campaignId);
+      
+      const html = `
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;" onclick="if(event.target === this) closeResultModal()">
+          <div style="background: var(--bg); border-radius: 12px; padding: 2rem; max-width: 500px; width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            <h2 style="margin: 0 0 1rem 0; color: var(--text);">Log Result</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 14px;">${companyName}</p>
+            
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; margin-bottom: 0.75rem; font-weight: 500; color: var(--text);">What happened?</label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <button class="btn" style="background: ${existingResult?.result === 'replied' ? 'var(--accent)' : 'var(--bg-secondary)'}; color: ${existingResult?.result === 'replied' ? 'white' : 'var(--text)'};" onclick="selectResult('${campaignId}', 'replied')">✅ Replied</button>
+                <button class="btn" style="background: ${existingResult?.result === 'called' ? 'var(--accent)' : 'var(--bg-secondary)'}; color: ${existingResult?.result === 'called' ? 'white' : 'var(--text)'};" onclick="selectResult('${campaignId}', 'called')">☎️ Called</button>
+                <button class="btn" style="background: ${existingResult?.result === 'closed' ? 'var(--accent)' : 'var(--bg-secondary)'}; color: ${existingResult?.result === 'closed' ? 'white' : 'var(--text)'};" onclick="selectResult('${campaignId}', 'closed')">🎉 Deal Closed</button>
+                <button class="btn" style="background: ${existingResult?.result === 'ignored' ? 'var(--accent)' : 'var(--bg-secondary)'}; color: ${existingResult?.result === 'ignored' ? 'white' : 'var(--text)'};" onclick="selectResult('${campaignId}', 'ignored')">🚫 Ignored</button>
+              </div>
+              <button class="btn" style="width: 100%; background: var(--bg-secondary); margin-top: 0.75rem;" onclick="selectResult('${campaignId}', 'noreply')">⏳ No Reply Yet</button>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text); font-size: 14px;">Notes (optional)</label>
+              <textarea id="result-notes" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-secondary); color: var(--text); font-family: inherit; font-size: 13px;" placeholder="Add any notes..." rows="3">${existingResult?.notes || ''}</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <button class="btn" style="flex: 1;" onclick="saveResult('${campaignId}')">Save</button>
+              <button class="btn" style="flex: 1; background: var(--bg-secondary); color: var(--text);" onclick="closeResultModal()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('result-modal').innerHTML = html;
+    }
+
+    function selectResult(campaignId, result) {
+      window.selectedResult = result;
+      openResultModal(campaignId, ''); // Refresh to show selection
+    }
+
+    function saveResult(campaignId) {
+      const notes = document.getElementById('result-notes')?.value || '';
+      const result = window.selectedResult;
+      
+      if (!result) {
+        alert('Please select a result');
+        return;
+      }
+      
+      logCampaignResult(campaignId, result, notes);
+      closeResultModal();
+      displayDashboard(); // Refresh dashboard
+    }
+
+    function closeResultModal() {
+      document.getElementById('result-modal').innerHTML = '';
+      window.selectedResult = null;
+    }
+
+    function resetDeepPersonalise() {
+      document.getElementById('dp-form').style.display = 'block';
+      document.getElementById('dp-results').style.display = 'none';
+      document.getElementById('dp-error').style.display = 'none';
+      document.getElementById('dp-url').value = '';
+      document.getElementById('dp-company').value = '';
+      document.getElementById('dp-product').value = '';
+      document.getElementById('dp-title').value = '';
+    }
+
+    async function translateAndRewrite() {
+      const text = document.getElementById('trans-input').value.trim();
+      const targetLang = document.getElementById('trans-language').value;
+      const tone = document.getElementById('trans-tone').value;
+      
+      if (!text) {
+        alert('Please paste some text to translate or rewrite');
+        return;
+      }
+      
+      // Show loading
+      document.getElementById('trans-form').style.display = 'none';
+      document.getElementById('trans-loading').style.display = 'block';
+      document.getElementById('trans-results').style.display = 'none';
+      document.getElementById('trans-error').style.display = 'none';
+      
+      try {
+        let instructions = `Translate the following text to ${targetLang}.`;
+        if (tone !== 'none') {
+          instructions += ` Rewrite it in a ${tone} tone.`;
+        }
+        instructions += ` Keep it professional and natural. Return ONLY the translated/rewritten text, nothing else.`;
+        
+        const prompt = `${instructions}
+
+TEXT TO TRANSLATE:
+${text}`;
+
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 500,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('API error: ' + response.status);
+        }
+        
+        const data = await response.json();
+        const result = data.content[0].text || '';
+        
+        if (!result) {
+          throw new Error('No response from Claude');
+        }
+
+        // Display result
+        document.getElementById('trans-form').style.display = 'block';
+        document.getElementById('trans-loading').style.display = 'none';
+        document.getElementById('trans-results').style.display = 'block';
+        document.getElementById('trans-output').textContent = result;
+        
+      } catch (error) {
+        console.error('Translation error:', error);
+        document.getElementById('trans-form').style.display = 'block';
+        document.getElementById('trans-loading').style.display = 'none';
+        document.getElementById('trans-error').style.display = 'block';
+        document.getElementById('trans-error').textContent = 'Error: ' + (error.message || 'Translation failed');
+      }
+    }
+    
+    function resetTranslate() {
+      document.getElementById('trans-input').value = '';
+      document.getElementById('trans-language').value = 'English';
+      document.getElementById('trans-tone').value = 'none';
+      document.getElementById('trans-form').style.display = 'block';
+      document.getElementById('trans-results').style.display = 'none';
+      document.getElementById('trans-error').style.display = 'none';
+    }
+
+    function openHandoffModal() {
+      const history = getGenerationHistory();
+      const results = getCampaignResults();
+      
+      if (history.length === 0) {
+        alert('You need to generate at least one campaign before handing off to Expand Early.');
+        return;
+      }
+      
+      // Generate summary
+      const uniqueCompanies = new Set(history.map(h => h.company)).size;
+      const totalCampaigns = history.length;
+      const countriesUsed = new Set(history.flatMap(h => h.countries)).size;
+      const repliedTo = results.filter(r => r.result === 'replied').length;
+      
+      let summaryHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+          <div>
+            <strong style="color: var(--accent);">${totalCampaigns}</strong>
+            <p style="margin: 0.25rem 0 0 0; font-size: 12px;">campaigns generated</p>
+          </div>
+          <div>
+            <strong style="color: var(--accent);">${uniqueCompanies}</strong>
+            <p style="margin: 0.25rem 0 0 0; font-size: 12px;">unique companies</p>
+          </div>
+          <div>
+            <strong style="color: var(--accent);">${countriesUsed}</strong>
+            <p style="margin: 0.25rem 0 0 0; font-size: 12px;">markets covered</p>
+          </div>
+          <div>
+            <strong style="color: var(--accent);">${repliedTo}</strong>
+            <p style="margin: 0.25rem 0 0 0; font-size: 12px;">replies received</p>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('handoff-summary').innerHTML = summaryHTML;
+      const modal = document.getElementById('handoff-modal');
+      modal.style.display = 'flex';
+      document.getElementById('handoff-email').value = '';
+      document.getElementById('handoff-company').value = '';
+      document.getElementById('handoff-notes').value = '';
+    }
+
+    function closeHandoffModal() {
+      document.getElementById('handoff-modal').style.display = 'none';
+    }
+
+    function submitHandoff() {
+      const email = document.getElementById('handoff-email').value.trim();
+      const company = document.getElementById('handoff-company').value.trim();
+      const notes = document.getElementById('handoff-notes').value.trim();
+      
+      if (!email || !company) {
+        alert('Please fill in your email and company name.');
+        return;
+      }
+      
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      
+      // Get campaign data
+      const history = getGenerationHistory();
+      const results = getCampaignResults();
+      
+      // Create payload
+      const handoffData = {
+        timestamp: new Date().toISOString(),
+        email: email,
+        company: company,
+        notes: notes,
+        campaigns: {
+          total: history.length,
+          uniqueCompanies: new Set(history.map(h => h.company)).size,
+          marketsUsed: Array.from(new Set(history.flatMap(h => h.countries))),
+          angles: Array.from(new Set(history.map(h => h.angle))),
+          replies: results.filter(r => r.result === 'replied').length,
+          calls: results.filter(r => r.result === 'called').length,
+          deals: results.filter(r => r.result === 'closed').length
+        },
+        campaignDetails: history
+      };
+      
+      // Save to localStorage as handoff record
+      const handoffs = JSON.parse(localStorage.getItem('handoffs') || '[]');
+      handoffs.push(handoffData);
+      localStorage.setItem('handoffs', JSON.stringify(handoffs));
+      
+      // Show confirmation
+      alert(`Thank you! We've received your handoff request.\n\nWe'll contact you at ${email} within 24 hours to discuss your campaigns and next steps.\n\nMeeting booking link: https://calendly.com/expand-early/demo`);
+      
+      closeHandoffModal();
+    }
+
+    function exportDashboardToCSV() {
+      const history = getGenerationHistory();
+      const results = getCampaignResults();
+      
+      if (history.length === 0) {
+        alert('No campaigns to export yet.');
+        return;
+      }
+      
+      // Build CSV header
+      const headers = [
+        'Date',
+        'Company',
+        'Product',
+        'Countries',
+        'Target Titles',
+        'Industry',
+        'Company Size',
+        'Angle Used',
+        'Result Status',
+        'Result Notes'
+      ];
+      
+      // Build CSV rows
+      const rows = history.map(campaign => {
+        const result = results.find(r => r.campaignId === campaign.id);
+        return [
+          new Date(campaign.timestamp).toLocaleString(),
+          campaign.company,
+          campaign.product,
+          campaign.countries.join('; '),
+          campaign.titles,
+          campaign.industry || '—',
+          campaign.size || '—',
+          campaign.angle,
+          result ? result.result.charAt(0).toUpperCase() + result.result.slice(1).replace(/([A-Z])/g, ' $1') : 'Not logged',
+          result ? result.notes : ''
+        ];
+      });
+      
+      // Escape CSV values (handle quotes and commas)
+      const escapeCSV = (val) => {
+        if (val === null || val === undefined) return '';
+        const str = String(val);
+        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      };
+      
+      // Build CSV string
+      let csv = headers.map(escapeCSV).join(',') + '\n';
+      csv += rows.map(row => row.map(escapeCSV).join(',')).join('\n');
+      
+      // Download
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'expand-early-campaigns-' + new Date().toISOString().split('T')[0] + '.csv');
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUILanguage();
+    });
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Expand<span>Early</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('leads')"><span id="nav-1">Lead Finder</span></button>
+    <button class="nav-tab" onclick="showPage('outreach')"><span id="nav-2">Generate Outreach</span></button>
+    <button class="nav-tab" onclick="showPage('personalise')"><span id="nav-3">Deep Personalise</span></button>
+    <button class="nav-tab" onclick="showPage('translate')"><span id="nav-5">Translate</span></button>
+    <button class="nav-tab" onclick="showPage('dashboard')"><span id="nav-4">Dashboard</span></button>
+  </div>
+  <div class="lang-group">
+    <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" id="lang-fr" onclick="setLanguage('fr')">FR</button>
+    <button class="lang-btn" id="lang-de" onclick="setLanguage('de')">DE</button>
+  </div>
+</nav>
+
+<main>
+  <div id="page-leads" class="page active">
+    <h1 id="lf-title">Lead Finder</h1>
+    <p class="page-subtitle" id="lf-subtitle">Validate your market, then find your targets</p>
+    <p class="page-desc" id="lf-desc">Step 1: See if your market is real. Step 2: Learn what companies to target. Step 3: Generate outreach.</p>
+    
+    <!-- STEP 1: MARKET SELECTION -->
+    <div id="lf-step-1" class="form-card">
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin-bottom: 1rem; display: block;">STEP 1: SELECT YOUR MARKET</label>
+      
+      <label id="lf-market-label" style="display: block; margin-bottom: 0.75rem; font-weight: 500;">Which European market do you want to validate?</label>
+      <div class="pill-group" id="lf-market-select" style="margin-bottom: 1.5rem;">
+        <div class="pill" onclick="selectMarketAndShowSnapshot(event, 'Germany')">🇩🇪 Germany</div>
+        <div class="pill" onclick="selectMarketAndShowSnapshot(event, 'France')">🇫🇷 France</div>
+        <div class="pill" onclick="selectMarketAndShowSnapshot(event, 'Netherlands')">🇳🇱 Netherlands</div>
+        <div class="pill" onclick="selectMarketAndShowSnapshot(event, 'UK')">🇬🇧 UK</div>
+        <div class="pill" onclick="selectMarketAndShowSnapshot(event, 'Belgium')">🇧🇪 Belgium</div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-secondary);">Pick one market to validate first. You can explore others later.</p>
+    </div>
+    
+    <!-- STEP 2: MARKET SNAPSHOT -->
+    <div id="lf-step-2" class="form-card" style="display: none;">
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin-bottom: 1rem; display: block;">STEP 2: MARKET SNAPSHOT</label>
+      
+      <div style="background: rgba(26,63,111,0.05); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <h2 id="lf-snapshot-title" style="margin: 0 0 1.5rem 0; color: var(--text); font-size: 16px;">🇩🇪 Germany - Quick Market Overview</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: var(--bg); padding: 1rem; border-radius: 6px; border-left: 3px solid var(--accent);">
+            <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Total Companies</p>
+            <p id="lf-snap-total" style="margin: 0.5rem 0 0 0; font-size: 22px; font-weight: 700; color: var(--accent);">~2,483</p>
+          </div>
+          <div style="background: var(--bg); padding: 1rem; border-radius: 6px; border-left: 3px solid #4CAF50;">
+            <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Email Coverage</p>
+            <p id="lf-snap-coverage" style="margin: 0.5rem 0 0 0; font-size: 22px; font-weight: 700; color: #4CAF50;">~74%</p>
+          </div>
+          <div style="background: var(--bg); padding: 1rem; border-radius: 6px; border-left: 3px solid #2196F3;">
+            <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Avg Size</p>
+            <p id="lf-snap-size" style="margin: 0.5rem 0 0 0; font-size: 22px; font-weight: 700; color: #2196F3;">87 employees</p>
+          </div>
+          <div style="background: var(--bg); padding: 1rem; border-radius: 6px; border-left: 3px solid #FF9800;">
+            <p style="margin: 0; font-size: 12px; color: var(--text-secondary); text-transform: uppercase;">Growth</p>
+            <p id="lf-snap-growth" style="margin: 0.5rem 0 0 0; font-size: 22px; font-weight: 700; color: #FF9800;">+12% YoY</p>
+          </div>
+        </div>
+        
+        <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+          <h4 style="margin: 0 0 1rem 0; color: var(--text); font-size: 13px; font-weight: 600;">KEY DECISION MAKERS IN THIS MARKET</h4>
+          <div id="lf-snap-titles" style="font-size: 13px; line-height: 1.8; color: var(--text);">
+            <div style="margin-bottom: 0.75rem;">
+              <span style="font-weight: 500;">VP Sales:</span>
+              <span id="lf-title-vp" style="color: var(--text-secondary);">~412 people</span>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <span style="font-weight: 500;">Sales Director:</span>
+              <span id="lf-title-dir" style="color: var(--text-secondary);">~387 people</span>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <span style="font-weight: 500;">CRO:</span>
+              <span id="lf-title-cro" style="color: var(--text-secondary);">~124 people</span>
+            </div>
+            <div>
+              <span style="font-weight: 500;">Founder/CEO:</span>
+              <span id="lf-title-founder" style="color: var(--text-secondary);">~1,847 people</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background: rgba(76,175,80,0.08); border-left: 4px solid #4CAF50; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+        <p style="margin: 0; font-size: 13px; color: var(--text); line-height: 1.6;">
+          <strong style="color: #4CAF50;">💡 Insight:</strong> If you close 5 customers in this market, that is 0.2% market penetration. Totally achievable for market validation.
+        </p>
+      </div>
+      
+      <button class="btn" onclick="showArchetypeStep()" style="background: var(--accent); color: white; width: 100%; font-weight: 600;">See what to target →</button>
+    </div>
+    
+    <!-- STEP 3: ARCHETYPE PROFILES -->
+    <div id="lf-step-3" style="display: none;">
+      <div style="margin-bottom: 2rem;">
+        <button class="btn" style="background: var(--ink-3);" onclick="backToSnapshot()">← Back to market</button>
+      </div>
+      
+      <h2 id="lf-archetypes-title" style="margin: 0 0 1.5rem 0; color: var(--text); font-size: 16px;">🇩🇪 GERMANY - What to Target</h2>
+      <p style="margin: 0 0 1.5rem 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Based on this market, here are 2 company profiles you should focus on. Pick one and we will prepare your outreach.</p>
+      
+      <div id="lf-archetypes-container"></div>
+    </div>
+  </div>
+
+  <div id="page-outreach" class="page">
+    <h1 id="or-title">Open Doors in Your Market</h1>
+    <p class="page-subtitle" id="or-subtitle">Validate market fit with localized outreach</p>
+    <p class="page-desc" id="or-desc">Pick one European market. We'll help you craft opening conversations in their language. Test different angles, see what resonates, then decide if this market is worth hiring a local sales person for.</p>
+    
+    <div class="form-card" id="or-form">
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin-bottom: 1rem; display: block;">ABOUT YOUR COMPANY</label>
+      
+      <label id="or-company-label">Your company name</label>
+      <input type="text" id="or-company" placeholder="e.g. Expand Early" />
+      
+      <label id="or-product-label">Your product/service</label>
+      <input type="text" id="or-product" placeholder="e.g. European sales outsourcing" />
+      
+      <label id="or-value-label">Value proposition (what you solve)</label>
+      <input type="text" id="or-value" placeholder="e.g. Close deals 40% faster | Reduce sales hiring costs by 60%" />
+      
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin: 1.5rem 0 1rem 0; display: block;">WHO TO REACH</label>
+      
+      <label id="or-titles-label">Target job titles</label>
+      <input type="text" id="or-titles" placeholder="e.g. CRO, VP Sales, Sales Director" />
+      
+      <label id="or-size-label">Company size</label>
+      <select id="or-size"><option value="">Any size</option><option value="10-50">10-50</option><option value="50-200">50-200</option><option value="200-1000">200-1,000</option><option value="1000+">1,000+</option></select>
+      
+      <label id="or-industry-label">Industry (optional)</label>
+      <input type="text" id="or-industry" placeholder="e.g. SaaS, Manufacturing, Insurance" />
+      
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin: 1.5rem 0 1rem 0; display: block;">SELECT YOUR MARKET</label>
+      
+      <label id="or-markets-label" style="display: block; margin-bottom: 0.5rem;">Which market are you validating?</label>
+      <div class="pill-group" id="or-markets" style="margin-bottom: 1rem;">
+        <div class="pill" onclick="toggleCountryPill(event, 'or-markets')">🇩🇪 Germany</div>
+        <div class="pill" onclick="toggleCountryPill(event, 'or-markets')">🇫🇷 France</div>
+        <div class="pill" onclick="toggleCountryPill(event, 'or-markets')">🇳🇱 Netherlands</div>
+        <div class="pill" onclick="toggleCountryPill(event, 'or-markets')">🇬🇧 UK</div>
+        <div class="pill" onclick="toggleCountryPill(event, 'or-markets')">🇧🇪 Belgium</div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">You can validate multiple markets, but pick one country per outreach run for best results.</p>
+      <div id="or-countries-message" style="color: var(--ink-3); font-size: 12px; margin-top: 4px; display: none;">* <span id="or-countries-message-text"></span></div>
+      
+      <label style="font-weight: 600; color: var(--accent); font-size: 14px; margin: 1.5rem 0 1rem 0; display: block;">TEST YOUR ANGLE</label>
+      
+      <label id="or-angle-label" style="display: block; margin-bottom: 0.75rem;">Pick one angle to test (change it next time)</label>
+      <div class="pill-group" id="or-angles">
+        <div class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); this.classList.add('active');">💰 ROI/Business Case</div>
+        <div class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); this.classList.add('active');">😣 Pain/Problem</div>
+        <div class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); this.classList.add('active');">🎯 Curiosity/Discovery</div>
+        <div class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); this.classList.add('active');">⭐ Social Proof</div>
+        <div class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); this.classList.add('active');">⏰ Time-Sensitive</div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-secondary); margin-top: 0.5rem;">Pro tip: Test different angles each week. See which one gets the best reply rate.</p>
+      
+      <button class="btn" id="or-btn" onclick="generateOutreach()" style="margin-top: 2rem; background: var(--accent); color: white; font-weight: 600;">Generate outreach pack →</button>
+    </div>
+
+    <div id="or-loading" style="display:none; text-align:center; padding:3rem;"><div style="font-size:24px; margin-bottom:1rem;">⏳</div><strong>Generating your outreach pack...</strong><p style="font-size:13px; color:#6b7fa3; margin-top:0.5rem;">Creating emails and messaging in the local language</p></div>
+
+    <div id="or-error" style="display:none; padding:1.5rem; background:#fee; border:1px solid #fcc; border-radius:var(--radius); margin-bottom:2rem; color:#c33;"></div>
+
+    <div id="or-results" style="display:none;"><div id="or-results-container"></div></div>
+  </div>
+
+  <div id="page-personalise" class="page">
+    <h1 id="dp-page-title">Deep Personalise</h1>
+    <p class="page-subtitle" id="dp-subtitle">Research them, then reach out</p>
+    <p class="page-desc" id="dp-desc">Paste a prospect URL. We extract insights. You get a personalized angle before you hit send.</p>
+    
+    <div class="form-card" id="dp-form">
+      <label id="dp-url-label">Prospect website URL</label>
+      <input type="url" id="dp-url" placeholder="https://example.com" />
+      
+      <label id="dp-company-label">Your company name</label>
+      <input type="text" id="dp-company" placeholder="e.g. Expand Early" />
+      
+      <label id="dp-product-label">Your product</label>
+      <input type="text" id="dp-product" placeholder="e.g. Sales outsourcing" />
+      
+      <label id="dp-title-label">Who do you want to reach? (optional)</label>
+      <input type="text" id="dp-title" placeholder="e.g. CFO, VP of Sales, Finance Director" />
+      
+      <label id="dp-language-label">Generate personalized message in:</label>
+      <select id="dp-language" style="margin-bottom: 1.5rem;">
+        <option value="English">English</option>
+        <option value="German">German</option>
+        <option value="French">French</option>
+      </select>
+      <p id="dp-language-hint" style="font-size: 12px; color: var(--text-secondary); margin-top: -1rem; margin-bottom: 1.5rem;">You'll get both English and your chosen language</p>
+      
+      <button class="btn" id="dp-btn" type="button" onclick="researchAndPersonalise()">Research & personalise →</button>
+    </div>
+      
+    <div id="dp-loading" style="display:none; text-align:center; padding:2rem;">
+      <p style="font-size:16px; color:var(--text); margin-bottom:1rem;">⏳ Researching prospect and generating personalized approach...</p>
+      <p style="font-size:13px; color:var(--text-secondary);">This may take 30-45 seconds.</p>
+    </div>
+
+    <div id="dp-error" style="display:none; background:#fee; border:1px solid #fcc; border-radius:8px; padding:1.5rem; margin:1rem 0; color:#c33;"></div>
+
+    <div id="dp-results" style="display:none;">
+      <div id="dp-results-container"></div>
+    </div>
+  </div>
+
+  <div id="page-dashboard" class="page">
+    <h1 id="dash-title">Dashboard</h1>
+    <p class="page-subtitle" id="dash-subtitle">Track quality, not volume</p>
+    <div id="dashboard-container" style="margin-top: 2rem;"></div>
+  </div>
+
+  <div id="page-translate" class="page">
+    <h1 id="trans-title">Translate & Rewrite</h1>
+    <p class="page-subtitle" id="trans-subtitle">Translate emails and responses | Rewrite for different tones</p>
+    
+    <div id="trans-form" style="margin-bottom: 2rem;">
+      <label id="trans-text-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Text to translate or rewrite:</label>
+      <textarea id="trans-input" placeholder="Paste an email, response, or any text you want to translate or rewrite..." style="width: 100%; min-height: 120px; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 14px; resize: vertical; background: var(--paper); color: var(--text); margin-bottom: 1rem;"></textarea>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <label id="trans-lang-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Translate to:</label>
+          <select id="trans-language" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper); color: var(--text); font-family: inherit;">
+            <option value="English">English</option>
+            <option value="German">German</option>
+            <option value="French">French</option>
+          </select>
+        </div>
+        
+        <div>
+          <label id="trans-tone-label" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Rewrite tone (optional):</label>
+          <select id="trans-tone" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper); color: var(--text); font-family: inherit;">
+            <option value="none">Keep original</option>
+            <option value="professional">Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="urgent">Urgent</option>
+            <option value="sales">Sales pitch</option>
+          </select>
+        </div>
+      </div>
+      
+      <button class="btn" id="trans-btn" type="button" onclick="translateAndRewrite()" style="width: 100%; background: var(--accent); color: white; font-weight: 600; padding: 0.75rem; border: none; border-radius: var(--radius); cursor: pointer; font-size: 15px;">
+        Translate & Rewrite →
+      </button>
+    </div>
+    
+    <div id="trans-loading" style="display: none; text-align: center; padding: 2rem; color: var(--text-secondary);">
+      <p style="font-size: 14px;">⏳ Processing...</p>
+    </div>
+    
+    <div id="trans-results" style="display: none;">
+      <div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(26,63,111,0.05); border-radius: var(--radius); border-left: 3px solid var(--accent);">
+        <h3 style="margin-top: 0; margin-bottom: 1rem; color: var(--text);">✨ Result:</h3>
+        <p id="trans-output" style="white-space: pre-wrap; line-height: 1.6; color: var(--text); margin: 0 0 1rem 0;"></p>
+        <button class="btn" style="font-size: 12px; padding: 6px 12px;" onclick="copyToClipboard(document.getElementById('trans-output').textContent)">Copy result</button>
+      </div>
+      
+      <button class="btn" style="background: var(--ink-3);" onclick="resetTranslate()">← Translate another</button>
+    </div>
+    
+    <div id="trans-error" style="display: none; padding: 1rem; background: #fee; border: 1px solid #fcc; border-radius: var(--radius); color: #c33; margin-bottom: 1rem;"></div>
+  </div>
+
+</main>
+
+<!-- Handoff Modal -->
+<div id="handoff-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center;">
+  <div style="background: #ffffff; border-radius: 12px; padding: 2rem; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); position: relative; margin: auto;">
+    <h2 style="margin-top: 0; margin-bottom: 1rem; color: #1a3f6f; font-size: 20px;">Hand Over to Expand Early</h2>
+    
+    <div style="background: #f5f7fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 3px solid #1a3f6f;">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #333; font-weight: 600;">
+        Your campaigns so far:
+      </p>
+      <div id="handoff-summary" style="margin-top: 1rem; font-size: 14px; color: #666;"></div>
+    </div>
+
+    <div style="background: rgba(26,63,111,0.08); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #1a3f6f;">
+      <p style="margin: 0 0 1rem 0; font-size: 14px; color: #1a3f6f; font-weight: 600;">💼 How it works:</p>
+      <ul style="margin: 0.5rem 0; padding-left: 1.5rem; font-size: 13px; color: #333; line-height: 1.8;">
+        <li style="margin-bottom: 0.5rem;">You share your campaign data with us</li>
+        <li style="margin-bottom: 0.5rem;">We take over the entire sales cycle for your prospects</li>
+        <li style="margin-bottom: 0.75rem;"><strong style="color: #1a3f6f;">Commission only on closed deals:</strong></li>
+        <li style="margin-left: 1rem; list-style: none; margin-bottom: 0;">
+          <ul style="margin: 0.5rem 0; padding-left: 1.5rem; font-size: 12px;">
+            <li style="margin-bottom: 0.4rem;">Less than €20K: <strong>15%</strong></li>
+            <li style="margin-bottom: 0.4rem;">€20K to €100K: <strong>10%</strong></li>
+            <li style="margin-bottom: 0.4rem;">More than €100K: <strong>7%</strong></li>
+            <li>Renewals: <strong>5%</strong></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; font-size: 14px;">Your email address</label>
+      <input type="email" id="handoff-email" placeholder="your@email.com" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; background: #ffffff; color: #333; font-family: inherit; box-sizing: border-box; font-size: 14px;" />
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; font-size: 14px;">Company name</label>
+      <input type="text" id="handoff-company" placeholder="Your company" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; background: #ffffff; color: #333; font-family: inherit; box-sizing: border-box; font-size: 14px;" />
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; font-size: 14px;">Notes (optional)</label>
+      <textarea id="handoff-notes" placeholder="e.g., Which prospects are you most interested in? Any specific focus?" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; background: #ffffff; color: #333; font-family: inherit; box-sizing: border-box; resize: vertical; min-height: 80px; font-size: 14px;"></textarea>
+    </div>
+
+    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+      <button class="btn" onclick="submitHandoff()" style="flex: 1; background: #1a3f6f; color: white; font-weight: 600; padding: 0.75rem; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+        Schedule a Meeting
+      </button>
+      <button class="btn" onclick="closeHandoffModal()" style="flex: 1; background: #e0e0e0; color: #333; font-weight: 600; padding: 0.75rem; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+        Cancel
+      </button>
+    </div>
+
+    <p style="margin: 0; font-size: 12px; color: #666; text-align: center;">
+      We'll reach out within 24 hours to discuss your campaigns and next steps.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
